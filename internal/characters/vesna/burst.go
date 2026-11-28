@@ -29,7 +29,7 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 	c.a1OnSpecialSkillOrBurst()
 
 	c.QueueCharTask(func() {
-		c.addSkillStacks(1)
+		c.addSwordEssence(essencePerStack)
 	}, 98)
 
 	c.QueueCharTask(func() {

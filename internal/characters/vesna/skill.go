@@ -152,7 +152,7 @@ func (c *char) skillSpecial() (action.Info, error) {
 
 	defer func() {
 		if c.c1UseSkillStack() {
-			c.skillStacks -= 1
+			c.swordEssence -= essencePerStack
 		}
 
 		if lvl == skillMaxLvl {
