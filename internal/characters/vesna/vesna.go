@@ -11,8 +11,7 @@ import (
 
 type char struct {
 	*tmpl.Character
-	skillStacks      int
-	skillNACount     int
+	swordEssence     int
 	skillLvl         int
 	skillsMaxLvlUsed int
 	a1Stacks         RingQueue[int]
@@ -61,7 +60,7 @@ func (c *char) ActionReady(a action.Action, p map[string]int) (bool, action.Fail
 
 	// check if it is possible to use next skill
 	if c.StatusIsActive(skillKey) && a == action.ActionSkill {
-		if c.skillStacks <= 0 {
+		if c.c1UseSkillStack() && c.swordEssence < essencePerStack {
 			return false, action.SkillCD
 		}
 		return true, action.NoFailure
@@ -74,7 +73,12 @@ func (c *char) Condition(fields []string) (any, error) {
 	switch fields[0] {
 	case "sword-essence":
 		if c.StatusIsActive(skillKey) {
-			return c.skillStacks, nil
+			return c.swordEssence / 3, nil
+		}
+		return 0, nil
+	case "sword-essence-parts":
+		if c.StatusIsActive(skillKey) {
+			return c.swordEssence, nil
 		}
 		return 0, nil
 	default:
