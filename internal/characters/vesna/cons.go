@@ -60,7 +60,7 @@ func (c *char) c1UseSkillStack() bool {
 		return true
 	}
 
-	if c.skillLvl != 3 {
+	if c.skillLvl != skillMaxLvl {
 		return true
 	}
 

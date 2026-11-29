@@ -31,6 +31,8 @@ const (
 	skillKey                 = "vesna-skill"
 	skillSpirit2Hitmark      = 17 + 30
 	skillSpirit3FinalHitmark = 24 + 9 + 8 + 9 + 20
+	essencePerStack          = 6
+	maxSwordEssence          = 3 * essencePerStack
 )
 
 func init() {
@@ -115,8 +117,8 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 
 	c.skillsMaxLvlUsed = 0
 	c.skillLvl = 1
-	c.skillStacks = 0
-	c.addSkillStacks(2)
+	c.swordEssence = 0
+	c.addSwordEssence(2 * essencePerStack)
 
 	c.a1OnSkill()
 	c.c2OnSkill()
@@ -150,7 +152,7 @@ func (c *char) skillSpecial() (action.Info, error) {
 
 	defer func() {
 		if c.c1UseSkillStack() {
-			c.skillStacks -= 1
+			c.swordEssence -= essencePerStack
 		}
 
 		if lvl == skillMaxLvl {
@@ -296,24 +298,21 @@ func (c *char) particleCB(ac info.AttackCB) {
 	c.Core.QueueParticle(c.Base.Key.String(), 1, attributes.Anemo, c.ParticleDelay)
 }
 
+func (c *char) addSwordEssence(stacks int) {
+	c.swordEssence += stacks
+	if c.swordEssence > maxSwordEssence {
+		c.swordEssence = maxSwordEssence
+	}
+	c.Core.Log.NewEvent(fmt.Sprintf("Gained Sword Essence (current: %d)", c.swordEssence), glog.LogCharacterEvent, c.Index())
+}
+
 func (c *char) skillStacksCB(stacks int) info.AttackCBFunc {
 	done := false
 	return func(ac info.AttackCB) {
-		if ac.Target.Type() != info.TargettableEnemy {
-			return
-		}
 		if done {
 			return
 		}
-		c.skillNACount += stacks
-		if c.skillNACount >= 6 {
-			c.skillNACount -= 6
-			c.addSkillStacks(1)
-		}
+		done = true
+		c.addSwordEssence(stacks)
 	}
-}
-
-func (c *char) addSkillStacks(count int) {
-	c.skillStacks += count
-	c.Core.Log.NewEvent(fmt.Sprintf("Gained Sword Essence (current: %d)", c.skillStacks), glog.LogCharacterEvent, c.Index())
 }
