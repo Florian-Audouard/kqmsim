@@ -89,7 +89,7 @@ func (c *char) c6() {
 						case
 							attacks.AttackTagDirectStellarConduct,
 							attacks.AttackTagSuperconductDamage:
-							return 0.5
+							return 0.4
 						}
 						return 0
 					},
@@ -103,7 +103,7 @@ func (c *char) c6() {
 							attacks.AttackTagDirectStellarSwirl,
 							attacks.AttackTagReactionStellarSwirl,
 							attacks.AttackTagSwirlCryo:
-							return 0.5
+							return 0.4
 						}
 						return 0
 					},
