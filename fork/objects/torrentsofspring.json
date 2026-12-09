@@ -1,0 +1,153 @@
+{
+  "kind": "weapon",
+  "id": 12517,
+  "key": "torrentsofspring",
+  "ident": "TorrentsOfSpring",
+  "name": "Torrents of Spring",
+  "rarity": 5,
+  "class": "WEAPON_CLAYMORE",
+  "image_name": "UI_EquipIcon_Claymore_Anchor_Awaken",
+  "package": "internal/weapons/claymore/torrentsofspring",
+  "shortcuts": [],
+  "base_props": [
+    {
+      "prop_type": "FIGHT_PROP_BASE_ATTACK",
+      "initial_value": 49.1377,
+      "curve": "GROW_CURVE_ATTACK_303"
+    },
+    {
+      "prop_type": "FIGHT_PROP_ATTACK_PERCENT",
+      "initial_value": 0.036,
+      "curve": "GROW_CURVE_CRITICAL_301"
+    }
+  ],
+  "promo_data": [
+    {
+      "max_level": 20,
+      "add_props": []
+    },
+    {
+      "max_level": 40,
+      "add_props": [
+        {
+          "prop_type": "FIGHT_PROP_BASE_ATTACK",
+          "value": 31.1
+        }
+      ]
+    },
+    {
+      "max_level": 50,
+      "add_props": [
+        {
+          "prop_type": "FIGHT_PROP_BASE_ATTACK",
+          "value": 62.2
+        }
+      ]
+    },
+    {
+      "max_level": 60,
+      "add_props": [
+        {
+          "prop_type": "FIGHT_PROP_BASE_ATTACK",
+          "value": 93.4
+        }
+      ]
+    },
+    {
+      "max_level": 70,
+      "add_props": [
+        {
+          "prop_type": "FIGHT_PROP_BASE_ATTACK",
+          "value": 124.5
+        }
+      ]
+    },
+    {
+      "max_level": 80,
+      "add_props": [
+        {
+          "prop_type": "FIGHT_PROP_BASE_ATTACK",
+          "value": 155.6
+        }
+      ]
+    },
+    {
+      "max_level": 90,
+      "add_props": [
+        {
+          "prop_type": "FIGHT_PROP_BASE_ATTACK",
+          "value": 186.7
+        }
+      ]
+    }
+  ],
+  "names": {
+    "Chinese": "春潮",
+    "English": "Torrents of Spring",
+    "German": "",
+    "Japanese": "春の水",
+    "Korean": "봄의 파도",
+    "Russian": "",
+    "Spanish": ""
+  },
+  "passive": {
+    "name": "Wavebreaking Thunder",
+    "desc": "The equipping character's ATK is increased by 16%, and they gain \"Attendant's Measure\" for 15s: When their Electro attacks hit opponents, the Stellar-Conduct reaction DMG dealt by your active character is increased by 20%. While this effect is active, hits from the equipping character's attacks that trigger Stellar-Conduct or are considered to deal Stellar-Conduct reaction DMG enhance the effect, granting the equipping character an additional 16% ATK and your active character an additional 20% Stellar-Conduct reaction DMG. These effects can be triggered even when the equipping character is off-field.",
+    "params": [
+      [
+        15.0,
+        0.2,
+        0.16,
+        0.2,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        15.0,
+        0.25,
+        0.2,
+        0.25,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        15.0,
+        0.3,
+        0.24,
+        0.3,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        15.0,
+        0.35,
+        0.28,
+        0.35,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        15.0,
+        0.4,
+        0.32,
+        0.4,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "source": {
+    "nanoka": "7.2.54",
+    "beta": true
+  }
+}

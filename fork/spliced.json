@@ -1,0 +1,85 @@
+{
+  "json": {
+    "ui/packages/ui/src/data/weapon.dm.json": [
+      [
+        "data",
+        "silverlight"
+      ],
+      [
+        "data",
+        "torrentsofspring"
+      ]
+    ],
+    "ui/packages/workers/src/assets/weapon.dm.json": [
+      [
+        "silverlight"
+      ],
+      [
+        "torrentsofspring"
+      ]
+    ],
+    "ui/packages/localization/src/locales/names.dm.json": [
+      [
+        "Chinese",
+        "weapon_names",
+        "silverlight"
+      ],
+      [
+        "English",
+        "weapon_names",
+        "silverlight"
+      ],
+      [
+        "German",
+        "weapon_names",
+        "silverlight"
+      ],
+      [
+        "Japanese",
+        "weapon_names",
+        "silverlight"
+      ],
+      [
+        "Korean",
+        "weapon_names",
+        "silverlight"
+      ],
+      [
+        "Russian",
+        "weapon_names",
+        "silverlight"
+      ],
+      [
+        "Spanish",
+        "weapon_names",
+        "silverlight"
+      ],
+      [
+        "Chinese",
+        "weapon_names",
+        "torrentsofspring"
+      ],
+      [
+        "English",
+        "weapon_names",
+        "torrentsofspring"
+      ],
+      [
+        "Japanese",
+        "weapon_names",
+        "torrentsofspring"
+      ],
+      [
+        "Korean",
+        "weapon_names",
+        "torrentsofspring"
+      ]
+    ]
+  },
+  "files": [
+    "internal/weapons/sword/silverlight/zz_silverlight.dm.go",
+    "ui/packages/docs/docs/reference/weapons/silverlight.md",
+    "internal/weapons/claymore/torrentsofspring/zz_torrentsofspring.dm.go",
+    "ui/packages/docs/docs/reference/weapons/torrentsofspring.md"
+  ]
+}

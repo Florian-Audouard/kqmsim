@@ -5,7 +5,7 @@ on:
 
 jobs:
   clean:
-    if: github.event.ref_type == 'branch'
+    if: github.event.ref_type == 'branch' && github.repository == 'KQM-git/kqmsim'
     runs-on: ubuntu-latest
     steps:
       - uses: wei/rclone@v1
