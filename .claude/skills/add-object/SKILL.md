@@ -82,7 +82,7 @@ go run ./cmd/gcsim -c config.txt -sample sample.json -nb
 Check the sample's `logs`: the weapon's mods are added (`stat mod added`, keys
 `<key>-...`) and the stat they raise moves in the `final_stats` of later snapshots.
 
-## 7. Open the PR on the fork
+## 7. Open the PR on the fork, then merge it yourself
 
 Commit with this repo's style (`feat(weapon): add <name>` plus bullets), push, then
 
@@ -92,3 +92,13 @@ gh pr create --repo Florian-Audouard/kqmsim --base develop
 
 Say in the body whether the object is beta and which parts of the passive text were
 interpreted.
+
+Then merge it yourself, once `go build ./...`, the tests and `splice.py --check` pass —
+nobody reviews this fork (see `.claude/rules/fork.md`):
+
+```bash
+gh pr merge --repo Florian-Audouard/kqmsim --squash --delete-branch
+```
+
+The site picks the object up at its next deploy. Report to the session that asked
+for it the gcsim key and the interpretation calls.
