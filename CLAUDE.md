@@ -26,7 +26,3 @@ The five canonical triage labels (`needs-triage`, `needs-info`, `ready-for-agent
 ### Domain docs
 
 Single-context: one `CONTEXT.md` + `docs/adr/` at the repo root. See `docs/agents/domain.md`.
-
-## Fork: custom objects
-
-This fork adds objects upstream does not ship yet. They live in `fork/` (specs, splice and sync scripts; see `fork/README.md`) and are spliced into the generated files by `python fork/scripts/splice.py`. To add one, use the `add-object` skill. Never hand-edit the spliced entries.
