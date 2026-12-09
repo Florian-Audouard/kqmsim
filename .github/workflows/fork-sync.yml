@@ -1,0 +1,58 @@
+# Fork only: merge upstream develop daily and re-splice the fork's custom
+# objects (fork/objects, fork/scripts/splice.py). See fork/README.md.
+name: fork sync
+
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: fork-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository != 'KQM-git/kqmsim'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: develop
+          fetch-depth: 0
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+      - name: Merge upstream and splice
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          set -o pipefail
+          bash fork/scripts/sync.sh 2>&1 | tee "$RUNNER_TEMP/sync.log"
+      - name: Push
+        run: git push origin HEAD:develop
+      - name: Report failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="fork-sync failed"
+          {
+            echo "Run: $RUN_URL"
+            echo
+            echo '```'
+            tail -c 60000 "$RUNNER_TEMP/sync.log" 2>/dev/null || echo "(no log)"
+            echo '```'
+          } > "$RUNNER_TEMP/body.md"
+          n="$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number' || true)"
+          if [ -n "$n" ]; then
+            gh issue comment "$n" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh issue create --title "$title" --body-file "$RUNNER_TEMP/body.md" \
+              || echo "::warning::could not open an issue (are Issues enabled on this repository?)"
+          fi
