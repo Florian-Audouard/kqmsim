@@ -1,0 +1,153 @@
+{
+  "kind": "weapon",
+  "id": 11438,
+  "key": "silverlight",
+  "ident": "SilverLight",
+  "name": "Silver Light",
+  "rarity": 4,
+  "class": "WEAPON_SWORD_ONE_HAND",
+  "image_name": "UI_EquipIcon_Sword_Fajian_Awaken",
+  "package": "internal/weapons/sword/silverlight",
+  "shortcuts": [],
+  "base_props": [
+    {
+      "prop_type": "FIGHT_PROP_BASE_ATTACK",
+      "initial_value": 42.401,
+      "curve": "GROW_CURVE_ATTACK_201"
+    },
+    {
+      "prop_type": "FIGHT_PROP_ATTACK_PERCENT",
+      "initial_value": 0.09,
+      "curve": "GROW_CURVE_CRITICAL_201"
+    }
+  ],
+  "promo_data": [
+    {
+      "max_level": 20,
+      "add_props": []
+    },
+    {
+      "max_level": 40,
+      "add_props": [
+        {
+          "prop_type": "FIGHT_PROP_BASE_ATTACK",
+          "value": 25.9
+        }
+      ]
+    },
+    {
+      "max_level": 50,
+      "add_props": [
+        {
+          "prop_type": "FIGHT_PROP_BASE_ATTACK",
+          "value": 51.9
+        }
+      ]
+    },
+    {
+      "max_level": 60,
+      "add_props": [
+        {
+          "prop_type": "FIGHT_PROP_BASE_ATTACK",
+          "value": 77.8
+        }
+      ]
+    },
+    {
+      "max_level": 70,
+      "add_props": [
+        {
+          "prop_type": "FIGHT_PROP_BASE_ATTACK",
+          "value": 103.7
+        }
+      ]
+    },
+    {
+      "max_level": 80,
+      "add_props": [
+        {
+          "prop_type": "FIGHT_PROP_BASE_ATTACK",
+          "value": 129.7
+        }
+      ]
+    },
+    {
+      "max_level": 90,
+      "add_props": [
+        {
+          "prop_type": "FIGHT_PROP_BASE_ATTACK",
+          "value": 155.6
+        }
+      ]
+    }
+  ],
+  "names": {
+    "Chinese": "银釭",
+    "English": "Silver Light",
+    "German": "Silberlampe",
+    "Japanese": "銀灯",
+    "Korean": "은강검",
+    "Russian": "Серебряный свет",
+    "Spanish": "Luz Plateada"
+  },
+  "passive": {
+    "name": "Radiance on the Water",
+    "desc": "Increases Elemental Mastery by 52 for 12s after Elemental Skill use. Max 2 stacks, and each stack's duration is independent of the others.",
+    "params": [
+      [
+        52.0,
+        12.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        65.0,
+        12.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        78.0,
+        12.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        91.0,
+        12.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        104.0,
+        12.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "source": {
+    "nanoka": "7.2.54",
+    "beta": false
+  }
+}
