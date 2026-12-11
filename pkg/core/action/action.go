@@ -31,6 +31,10 @@ type Eval struct {
 	Char   keys.Char
 	Action Action
 	Param  map[string]int
+	// Line and Col locate, in the config script, the call that queued this
+	// action (1-based; 0 when the action has no source, e.g. internal ones).
+	Line int
+	Col  int
 }
 
 // Evaluator provides method for getting next action

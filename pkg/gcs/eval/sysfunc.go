@@ -105,6 +105,7 @@ func (e *Eval) wait(c *ast.CallExpr, env *Env) (Obj, error) {
 	if err != nil {
 		return nil, err
 	}
+	pos := e.file.Position(c.Pos)
 
 	f := ntoi(objs[0].(*number))
 	if f < 0 {
@@ -115,6 +116,8 @@ func (e *Eval) wait(c *ast.CallExpr, env *Env) (Obj, error) {
 	e.sendWork(&action.Eval{
 		Action: action.ActionWait,
 		Param:  map[string]int{"f": int(f)},
+		Line:   pos.Line,
+		Col:    pos.Column,
 	})
 	// block until sim is done with the action; unless we're done
 	err = e.waitForNext()
@@ -131,6 +134,7 @@ func (e *Eval) delay(c *ast.CallExpr, env *Env) (Obj, error) {
 	if err != nil {
 		return nil, err
 	}
+	pos := e.file.Position(c.Pos)
 
 	f := ntoi(objs[0].(*number))
 	if f < 0 {
@@ -141,6 +145,8 @@ func (e *Eval) delay(c *ast.CallExpr, env *Env) (Obj, error) {
 	e.sendWork(&action.Eval{
 		Action: action.ActionDelay,
 		Param:  map[string]int{"f": int(f)},
+		Line:   pos.Line,
+		Col:    pos.Column,
 	})
 	// block until sim is done with the action; unless we're done
 	err = e.waitForNext()
@@ -488,11 +494,20 @@ func (e *Eval) executeAction(c *ast.CallExpr, env *Env) (Obj, error) {
 		return nil, ast.NewErrorf(e.file.Position(c.Pos), "can't execute action: %v is not on this team", charKey)
 	}
 
+	// locate the action token itself so that several actions on one line
+	// (e.g. "xiangling skill, burst;") can be told apart
+	pos := e.file.Position(c.Args[1].Position())
+	if !pos.IsValid() {
+		pos = e.file.Position(c.Pos)
+	}
+
 	// if char is not on field then we need to send an implicit swap
 	if charKey != e.Core.Player.ActiveChar().Base.Key {
 		e.sendWork(&action.Eval{
 			Char:   charKey,
 			Action: action.ActionSwap,
+			Line:   pos.Line,
+			Col:    pos.Column,
 		})
 		err = e.waitForNext()
 		if err != nil {
@@ -503,6 +518,8 @@ func (e *Eval) executeAction(c *ast.CallExpr, env *Env) (Obj, error) {
 		Char:   charKey,
 		Action: actionKey,
 		Param:  params,
+		Line:   pos.Line,
+		Col:    pos.Column,
 	})
 	err = e.waitForNext()
 	if err != nil {
