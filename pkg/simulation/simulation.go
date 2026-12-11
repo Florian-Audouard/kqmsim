@@ -20,6 +20,8 @@ type Simulation struct {
 	eval          action.Evaluator
 	noMoreActions bool
 	collectors    []stats.Collector
+	// last actions executed, reported when an action fails
+	recent recentActions
 
 	// track previous action, when it was used at, and the earliest
 	// useable frame for all other chained actions

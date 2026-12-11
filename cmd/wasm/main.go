@@ -30,7 +30,9 @@ var (
 	cfg    string
 	simcfg *info.ActionList
 	gcsl   ast.Node
-	buffer []byte
+	// gcslFile is the file gcsl was parsed from (read-only after parsing)
+	gcslFile *ast.File
+	buffer   []byte
 
 	// Aggregator variables
 	aggregators  []agg.Aggregator
@@ -137,8 +139,9 @@ func simulate(this js.Value, args []js.Value) (out interface{}) {
 	if err != nil {
 		return marshal(err)
 	}
-	file := ast.NewFile()
-	eval, err := eval.NewEvaluator(file, program, core)
+	// the parse-time file maps byte offsets to script lines; a fresh one
+	// would report every action on line 1
+	eval, err := eval.NewEvaluator(gcslFile, program, core)
 	if err != nil {
 		return marshal(err)
 	}
@@ -298,6 +301,7 @@ func initialize(raw string) error {
 	cfg = raw
 	simcfg = out
 	gcsl = prog
+	gcslFile = file
 	return nil
 }
 

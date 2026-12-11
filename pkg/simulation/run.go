@@ -251,8 +251,9 @@ func executeActionPhase(s *Simulation) (stateFn, error) {
 		}
 		// this is now unexpected since action should be ready now
 		// wrap the error for more context
-		return nil, fmt.Errorf("error encountered on %v executing %v: %w", q.Char.String(), q.Action.String(), err)
+		return nil, s.actionFault(q, err)
 	}
+	s.recent.push(s.C.F, q)
 	// TODO: this check here is probably unnecessary
 	if l := s.popQueue(); l > 0 {
 		// don't go back to queue if there are more actions already queued
