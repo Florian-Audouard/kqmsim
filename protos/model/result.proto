@@ -122,6 +122,9 @@ message SimulationStatistics {
   //misc statistics at the end of each sim
   repeated EndStats end_stats = 32 [json_name="end_stats"];
 
+  // passes through the config's outermost loop; absent when the config has no loop
+  RotationStats rotations = 33 [json_name="rotations"];
+
   // --- optional dev debug data; not useful for anything else ---
   DevDebugData dev_debug = 100 [json_name="dev_debug"];
 }
@@ -231,6 +234,29 @@ message FailedActions {
 message ShieldInfo {
   map<string, DescriptiveStats> hp = 1 [json_name="hp"];
   DescriptiveStats uptime = 2 [json_name="uptime"];
+}
+
+message RotationStats {
+  // one entry per pass index across iterations; index 0 is the opener
+  repeated RotationPassStats passes = 1 [json_name="passes"];
+  // DPS of every complete pass after the opener, pooled across iterations
+  OverviewStats dps = 2 [json_name="dps"];
+  // number of iterations whose config looped at least once
+  uint32 iterations = 3 [json_name="iterations"];
+}
+
+message RotationPassStats {
+  // iterations in which this pass completed before the fight ended
+  uint32 complete = 1 [json_name="complete"];
+  // iterations in which this pass was the last one, cut short by the fight end
+  uint32 truncated = 2 [json_name="truncated"];
+  // over complete passes only; duration and start are in seconds
+  DescriptiveStats damage = 3 [json_name="damage"];
+  DescriptiveStats duration = 4 [json_name="duration"];
+  DescriptiveStats dps = 5 [json_name="dps"];
+  DescriptiveStats start = 6 [json_name="start"];
+  // bursts cast per character during the pass, by team position
+  repeated DescriptiveStats bursts = 7 [json_name="bursts"];
 }
 
 message EndStats {

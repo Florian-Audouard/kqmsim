@@ -35,6 +35,9 @@ type Eval struct {
 	// action (1-based; 0 when the action has no source, e.g. internal ones).
 	Line int
 	Col  int
+	// Pass is the rotation this action was queued in: 0 for the opener, then
+	// 1, 2, ... for each start of the body of the config's outermost loop.
+	Pass int
 }
 
 // Evaluator provides method for getting next action

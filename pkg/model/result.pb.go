@@ -290,8 +290,10 @@ type SimulationStatistics struct {
 	CharacterActions []*SourceStats `protobuf:"bytes,28,rep,name=character_actions,proto3" json:"character_actions,omitempty" bson:"character_actions,omitempty"`
 	// target aura uptime
 	TargetAuraUptime []*SourceStats `protobuf:"bytes,29,rep,name=target_aura_uptime,proto3" json:"target_aura_uptime,omitempty" bson:"target_aura_uptime,omitempty"`
-	// misc statistics at the end of each sim
+	//misc statistics at the end of each sim
 	EndStats []*EndStats `protobuf:"bytes,32,rep,name=end_stats,proto3" json:"end_stats,omitempty" bson:"end_stats,omitempty"`
+	// passes through the config's outermost loop; absent when the config has no loop
+	Rotations *RotationStats `protobuf:"bytes,33,opt,name=rotations,proto3" json:"rotations,omitempty" bson:"rotations,omitempty"`
 	// --- optional dev debug data; not useful for anything else ---
 	DevDebug      *DevDebugData `protobuf:"bytes,100,opt,name=dev_debug,proto3" json:"dev_debug,omitempty" bson:"dev_debug,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -548,6 +550,13 @@ func (x *SimulationStatistics) GetTargetAuraUptime() []*SourceStats {
 func (x *SimulationStatistics) GetEndStats() []*EndStats {
 	if x != nil {
 		return x.EndStats
+	}
+	return nil
+}
+
+func (x *SimulationStatistics) GetRotations() *RotationStats {
+	if x != nil {
+		return x.Rotations
 	}
 	return nil
 }
@@ -1567,6 +1576,165 @@ func (x *ShieldInfo) GetUptime() *DescriptiveStats {
 	return nil
 }
 
+type RotationStats struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// one entry per pass index across iterations; index 0 is the opener
+	Passes []*RotationPassStats `protobuf:"bytes,1,rep,name=passes,proto3" json:"passes,omitempty" bson:"passes,omitempty"`
+	// DPS of every complete pass after the opener, pooled across iterations
+	Dps *OverviewStats `protobuf:"bytes,2,opt,name=dps,proto3" json:"dps,omitempty" bson:"dps,omitempty"`
+	// number of iterations whose config looped at least once
+	Iterations    uint32 `protobuf:"varint,3,opt,name=iterations,proto3" json:"iterations,omitempty" bson:"iterations,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RotationStats) Reset() {
+	*x = RotationStats{}
+	mi := &file_protos_model_result_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RotationStats) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RotationStats) ProtoMessage() {}
+
+func (x *RotationStats) ProtoReflect() protoreflect.Message {
+	mi := &file_protos_model_result_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RotationStats.ProtoReflect.Descriptor instead.
+func (*RotationStats) Descriptor() ([]byte, []int) {
+	return file_protos_model_result_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *RotationStats) GetPasses() []*RotationPassStats {
+	if x != nil {
+		return x.Passes
+	}
+	return nil
+}
+
+func (x *RotationStats) GetDps() *OverviewStats {
+	if x != nil {
+		return x.Dps
+	}
+	return nil
+}
+
+func (x *RotationStats) GetIterations() uint32 {
+	if x != nil {
+		return x.Iterations
+	}
+	return 0
+}
+
+type RotationPassStats struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// iterations in which this pass completed before the fight ended
+	Complete uint32 `protobuf:"varint,1,opt,name=complete,proto3" json:"complete,omitempty" bson:"complete,omitempty"`
+	// iterations in which this pass was the last one, cut short by the fight end
+	Truncated uint32 `protobuf:"varint,2,opt,name=truncated,proto3" json:"truncated,omitempty" bson:"truncated,omitempty"`
+	// over complete passes only; duration and start are in seconds
+	Damage   *DescriptiveStats `protobuf:"bytes,3,opt,name=damage,proto3" json:"damage,omitempty" bson:"damage,omitempty"`
+	Duration *DescriptiveStats `protobuf:"bytes,4,opt,name=duration,proto3" json:"duration,omitempty" bson:"duration,omitempty"`
+	Dps      *DescriptiveStats `protobuf:"bytes,5,opt,name=dps,proto3" json:"dps,omitempty" bson:"dps,omitempty"`
+	Start    *DescriptiveStats `protobuf:"bytes,6,opt,name=start,proto3" json:"start,omitempty" bson:"start,omitempty"`
+	// bursts cast per character during the pass, by team position
+	Bursts        []*DescriptiveStats `protobuf:"bytes,7,rep,name=bursts,proto3" json:"bursts,omitempty" bson:"bursts,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RotationPassStats) Reset() {
+	*x = RotationPassStats{}
+	mi := &file_protos_model_result_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RotationPassStats) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RotationPassStats) ProtoMessage() {}
+
+func (x *RotationPassStats) ProtoReflect() protoreflect.Message {
+	mi := &file_protos_model_result_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RotationPassStats.ProtoReflect.Descriptor instead.
+func (*RotationPassStats) Descriptor() ([]byte, []int) {
+	return file_protos_model_result_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *RotationPassStats) GetComplete() uint32 {
+	if x != nil {
+		return x.Complete
+	}
+	return 0
+}
+
+func (x *RotationPassStats) GetTruncated() uint32 {
+	if x != nil {
+		return x.Truncated
+	}
+	return 0
+}
+
+func (x *RotationPassStats) GetDamage() *DescriptiveStats {
+	if x != nil {
+		return x.Damage
+	}
+	return nil
+}
+
+func (x *RotationPassStats) GetDuration() *DescriptiveStats {
+	if x != nil {
+		return x.Duration
+	}
+	return nil
+}
+
+func (x *RotationPassStats) GetDps() *DescriptiveStats {
+	if x != nil {
+		return x.Dps
+	}
+	return nil
+}
+
+func (x *RotationPassStats) GetStart() *DescriptiveStats {
+	if x != nil {
+		return x.Start
+	}
+	return nil
+}
+
+func (x *RotationPassStats) GetBursts() []*DescriptiveStats {
+	if x != nil {
+		return x.Bursts
+	}
+	return nil
+}
+
 type EndStats struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	EndingEnergy  *DescriptiveStats      `protobuf:"bytes,1,opt,name=ending_energy,proto3" json:"ending_energy,omitempty" bson:"ending_energy,omitempty"`
@@ -1576,7 +1744,7 @@ type EndStats struct {
 
 func (x *EndStats) Reset() {
 	*x = EndStats{}
-	mi := &file_protos_model_result_proto_msgTypes[20]
+	mi := &file_protos_model_result_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1588,7 +1756,7 @@ func (x *EndStats) String() string {
 func (*EndStats) ProtoMessage() {}
 
 func (x *EndStats) ProtoReflect() protoreflect.Message {
-	mi := &file_protos_model_result_proto_msgTypes[20]
+	mi := &file_protos_model_result_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1601,7 +1769,7 @@ func (x *EndStats) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EndStats.ProtoReflect.Descriptor instead.
 func (*EndStats) Descriptor() ([]byte, []int) {
-	return file_protos_model_result_proto_rawDescGZIP(), []int{20}
+	return file_protos_model_result_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *EndStats) GetEndingEnergy() *DescriptiveStats {
@@ -1643,7 +1811,7 @@ const file_protos_model_result_proto_rawDesc = "" +
 	"\bkey_type\x18\x0e \x01(\tR\bkey_type\x12\"\n" +
 	"\fcreated_date\x18\x0f \x01(\x03R\fcreated_dateB\x0e\n" +
 	"\f_sim_versionB\v\n" +
-	"\t_modified\"\x8c\x10\n" +
+	"\t_modified\"\xc0\x10\n" +
 	"\x14SimulationStatistics\x12\x1a\n" +
 	"\bmin_seed\x18\x01 \x01(\tR\bmin_seed\x12\x1a\n" +
 	"\bmax_seed\x18\x02 \x01(\tR\bmax_seed\x12\x1a\n" +
@@ -1685,7 +1853,8 @@ const file_protos_model_result_proto_rawDesc = "" +
 	"\x10source_reactions\x18\x1b \x03(\v2\x12.model.SourceStatsR\x10source_reactions\x12@\n" +
 	"\x11character_actions\x18\x1c \x03(\v2\x12.model.SourceStatsR\x11character_actions\x12B\n" +
 	"\x12target_aura_uptime\x18\x1d \x03(\v2\x12.model.SourceStatsR\x12target_aura_uptime\x12-\n" +
-	"\tend_stats\x18  \x03(\v2\x0f.model.EndStatsR\tend_stats\x121\n" +
+	"\tend_stats\x18  \x03(\v2\x0f.model.EndStatsR\tend_stats\x122\n" +
+	"\trotations\x18! \x01(\v2\x14.model.RotationStatsR\trotations\x121\n" +
 	"\tdev_debug\x18d \x01(\v2\x13.model.DevDebugDataR\tdev_debug\x1aV\n" +
 	"\x0fElementDpsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12-\n" +
@@ -1792,7 +1961,21 @@ const file_protos_model_result_proto_rawDesc = "" +
 	"\x06uptime\x18\x02 \x01(\v2\x17.model.DescriptiveStatsR\x06uptime\x1aN\n" +
 	"\aHpEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12-\n" +
-	"\x05value\x18\x02 \x01(\v2\x17.model.DescriptiveStatsR\x05value:\x028\x01\"I\n" +
+	"\x05value\x18\x02 \x01(\v2\x17.model.DescriptiveStatsR\x05value:\x028\x01\"\x89\x01\n" +
+	"\rRotationStats\x120\n" +
+	"\x06passes\x18\x01 \x03(\v2\x18.model.RotationPassStatsR\x06passes\x12&\n" +
+	"\x03dps\x18\x02 \x01(\v2\x14.model.OverviewStatsR\x03dps\x12\x1e\n" +
+	"\n" +
+	"iterations\x18\x03 \x01(\rR\n" +
+	"iterations\"\xbe\x02\n" +
+	"\x11RotationPassStats\x12\x1a\n" +
+	"\bcomplete\x18\x01 \x01(\rR\bcomplete\x12\x1c\n" +
+	"\ttruncated\x18\x02 \x01(\rR\ttruncated\x12/\n" +
+	"\x06damage\x18\x03 \x01(\v2\x17.model.DescriptiveStatsR\x06damage\x123\n" +
+	"\bduration\x18\x04 \x01(\v2\x17.model.DescriptiveStatsR\bduration\x12)\n" +
+	"\x03dps\x18\x05 \x01(\v2\x17.model.DescriptiveStatsR\x03dps\x12-\n" +
+	"\x05start\x18\x06 \x01(\v2\x17.model.DescriptiveStatsR\x05start\x12/\n" +
+	"\x06bursts\x18\a \x03(\v2\x17.model.DescriptiveStatsR\x06bursts\"I\n" +
 	"\bEndStats\x12=\n" +
 	"\rending_energy\x18\x01 \x01(\v2\x17.model.DescriptiveStatsR\rending_energyB'Z%github.com/genshinsim/gcsim/pkg/modelb\x06proto3"
 
@@ -1808,7 +1991,7 @@ func file_protos_model_result_proto_rawDescGZIP() []byte {
 	return file_protos_model_result_proto_rawDescData
 }
 
-var file_protos_model_result_proto_msgTypes = make([]protoimpl.MessageInfo, 29)
+var file_protos_model_result_proto_msgTypes = make([]protoimpl.MessageInfo, 31)
 var file_protos_model_result_proto_goTypes = []any{
 	(*Version)(nil),                    // 0: model.Version
 	(*SimulationResult)(nil),           // 1: model.SimulationResult
@@ -1830,31 +2013,33 @@ var file_protos_model_result_proto_goTypes = []any{
 	(*Warnings)(nil),                   // 17: model.Warnings
 	(*FailedActions)(nil),              // 18: model.FailedActions
 	(*ShieldInfo)(nil),                 // 19: model.ShieldInfo
-	(*EndStats)(nil),                   // 20: model.EndStats
-	nil,                                // 21: model.SimulationStatistics.ElementDpsEntry
-	nil,                                // 22: model.SimulationStatistics.TargetDpsEntry
-	nil,                                // 23: model.SimulationStatistics.ShieldsEntry
-	nil,                                // 24: model.ElementStats.ElementsEntry
-	nil,                                // 25: model.TargetStats.TargetsEntry
-	nil,                                // 26: model.SourceStats.SourcesEntry
-	nil,                                // 27: model.TargetBucketStats.TargetsEntry
-	nil,                                // 28: model.ShieldInfo.HpEntry
-	(*SimulatorSettings)(nil),          // 29: model.SimulatorSettings
-	(*EnergySettings)(nil),             // 30: model.EnergySettings
-	(*Character)(nil),                  // 31: model.Character
-	(*Enemy)(nil),                      // 32: model.Enemy
-	(*Coord)(nil),                      // 33: model.Coord
-	(SimMode)(0),                       // 34: model.SimMode
+	(*RotationStats)(nil),              // 20: model.RotationStats
+	(*RotationPassStats)(nil),          // 21: model.RotationPassStats
+	(*EndStats)(nil),                   // 22: model.EndStats
+	nil,                                // 23: model.SimulationStatistics.ElementDpsEntry
+	nil,                                // 24: model.SimulationStatistics.TargetDpsEntry
+	nil,                                // 25: model.SimulationStatistics.ShieldsEntry
+	nil,                                // 26: model.ElementStats.ElementsEntry
+	nil,                                // 27: model.TargetStats.TargetsEntry
+	nil,                                // 28: model.SourceStats.SourcesEntry
+	nil,                                // 29: model.TargetBucketStats.TargetsEntry
+	nil,                                // 30: model.ShieldInfo.HpEntry
+	(*SimulatorSettings)(nil),          // 31: model.SimulatorSettings
+	(*EnergySettings)(nil),             // 32: model.EnergySettings
+	(*Character)(nil),                  // 33: model.Character
+	(*Enemy)(nil),                      // 34: model.Enemy
+	(*Coord)(nil),                      // 35: model.Coord
+	(SimMode)(0),                       // 36: model.SimMode
 }
 var file_protos_model_result_proto_depIdxs = []int32{
 	0,  // 0: model.SimulationResult.schema_version:type_name -> model.Version
-	29, // 1: model.SimulationResult.simulator_settings:type_name -> model.SimulatorSettings
-	30, // 2: model.SimulationResult.energy_settings:type_name -> model.EnergySettings
-	31, // 3: model.SimulationResult.character_details:type_name -> model.Character
-	32, // 4: model.SimulationResult.target_details:type_name -> model.Enemy
-	33, // 5: model.SimulationResult.player_position:type_name -> model.Coord
+	31, // 1: model.SimulationResult.simulator_settings:type_name -> model.SimulatorSettings
+	32, // 2: model.SimulationResult.energy_settings:type_name -> model.EnergySettings
+	33, // 3: model.SimulationResult.character_details:type_name -> model.Character
+	34, // 4: model.SimulationResult.target_details:type_name -> model.Enemy
+	35, // 5: model.SimulationResult.player_position:type_name -> model.Coord
 	2,  // 6: model.SimulationResult.statistics:type_name -> model.SimulationStatistics
-	34, // 7: model.SimulationResult.mode:type_name -> model.SimMode
+	36, // 7: model.SimulationResult.mode:type_name -> model.SimMode
 	6,  // 8: model.SimulationStatistics.duration:type_name -> model.OverviewStats
 	6,  // 9: model.SimulationStatistics.DPS:type_name -> model.OverviewStats
 	6,  // 10: model.SimulationStatistics.RPS:type_name -> model.OverviewStats
@@ -1864,8 +2049,8 @@ var file_protos_model_result_proto_depIdxs = []int32{
 	7,  // 14: model.SimulationStatistics.total_damage:type_name -> model.DescriptiveStats
 	17, // 15: model.SimulationStatistics.warnings:type_name -> model.Warnings
 	18, // 16: model.SimulationStatistics.failed_actions:type_name -> model.FailedActions
-	21, // 17: model.SimulationStatistics.element_dps:type_name -> model.SimulationStatistics.ElementDpsEntry
-	22, // 18: model.SimulationStatistics.target_dps:type_name -> model.SimulationStatistics.TargetDpsEntry
+	23, // 17: model.SimulationStatistics.element_dps:type_name -> model.SimulationStatistics.ElementDpsEntry
+	24, // 18: model.SimulationStatistics.target_dps:type_name -> model.SimulationStatistics.TargetDpsEntry
 	7,  // 19: model.SimulationStatistics.character_dps:type_name -> model.DescriptiveStats
 	8,  // 20: model.SimulationStatistics.breakdown_by_element_dps:type_name -> model.ElementStats
 	9,  // 21: model.SimulationStatistics.breakdown_by_target_dps:type_name -> model.TargetStats
@@ -1874,47 +2059,55 @@ var file_protos_model_result_proto_depIdxs = []int32{
 	11, // 24: model.SimulationStatistics.damage_buckets:type_name -> model.BucketStats
 	12, // 25: model.SimulationStatistics.cumulative_damage_contribution:type_name -> model.CharacterBucketStats
 	14, // 26: model.SimulationStatistics.cumulative_damage:type_name -> model.TargetBucketStats
-	23, // 27: model.SimulationStatistics.shields:type_name -> model.SimulationStatistics.ShieldsEntry
+	25, // 27: model.SimulationStatistics.shields:type_name -> model.SimulationStatistics.ShieldsEntry
 	7,  // 28: model.SimulationStatistics.field_time:type_name -> model.DescriptiveStats
 	10, // 29: model.SimulationStatistics.total_source_energy:type_name -> model.SourceStats
 	10, // 30: model.SimulationStatistics.source_reactions:type_name -> model.SourceStats
 	10, // 31: model.SimulationStatistics.character_actions:type_name -> model.SourceStats
 	10, // 32: model.SimulationStatistics.target_aura_uptime:type_name -> model.SourceStats
-	20, // 33: model.SimulationStatistics.end_stats:type_name -> model.EndStats
-	4,  // 34: model.SimulationStatistics.dev_debug:type_name -> model.DevDebugData
-	2,  // 35: model.SignedSimulationStatistics.stats:type_name -> model.SimulationStatistics
-	5,  // 36: model.DevDebugData.seeded_dps:type_name -> model.DevDebugSeededDPSResult
-	24, // 37: model.ElementStats.elements:type_name -> model.ElementStats.ElementsEntry
-	25, // 38: model.TargetStats.targets:type_name -> model.TargetStats.TargetsEntry
-	26, // 39: model.SourceStats.sources:type_name -> model.SourceStats.SourcesEntry
-	7,  // 40: model.BucketStats.buckets:type_name -> model.DescriptiveStats
-	13, // 41: model.CharacterBucketStats.characters:type_name -> model.CharacterBuckets
-	7,  // 42: model.CharacterBuckets.buckets:type_name -> model.DescriptiveStats
-	27, // 43: model.TargetBucketStats.targets:type_name -> model.TargetBucketStats.TargetsEntry
-	16, // 44: model.TargetBuckets.overall:type_name -> model.TargetBucket
-	16, // 45: model.TargetBuckets.target:type_name -> model.TargetBucket
-	7,  // 46: model.FailedActions.insufficient_energy:type_name -> model.DescriptiveStats
-	7,  // 47: model.FailedActions.insufficient_stamina:type_name -> model.DescriptiveStats
-	7,  // 48: model.FailedActions.swap_cd:type_name -> model.DescriptiveStats
-	7,  // 49: model.FailedActions.skill_cd:type_name -> model.DescriptiveStats
-	7,  // 50: model.FailedActions.dash_cd:type_name -> model.DescriptiveStats
-	7,  // 51: model.FailedActions.burst_cd:type_name -> model.DescriptiveStats
-	28, // 52: model.ShieldInfo.hp:type_name -> model.ShieldInfo.HpEntry
-	7,  // 53: model.ShieldInfo.uptime:type_name -> model.DescriptiveStats
-	7,  // 54: model.EndStats.ending_energy:type_name -> model.DescriptiveStats
-	7,  // 55: model.SimulationStatistics.ElementDpsEntry.value:type_name -> model.DescriptiveStats
-	7,  // 56: model.SimulationStatistics.TargetDpsEntry.value:type_name -> model.DescriptiveStats
-	19, // 57: model.SimulationStatistics.ShieldsEntry.value:type_name -> model.ShieldInfo
-	7,  // 58: model.ElementStats.ElementsEntry.value:type_name -> model.DescriptiveStats
-	7,  // 59: model.TargetStats.TargetsEntry.value:type_name -> model.DescriptiveStats
-	7,  // 60: model.SourceStats.SourcesEntry.value:type_name -> model.DescriptiveStats
-	15, // 61: model.TargetBucketStats.TargetsEntry.value:type_name -> model.TargetBuckets
-	7,  // 62: model.ShieldInfo.HpEntry.value:type_name -> model.DescriptiveStats
-	63, // [63:63] is the sub-list for method output_type
-	63, // [63:63] is the sub-list for method input_type
-	63, // [63:63] is the sub-list for extension type_name
-	63, // [63:63] is the sub-list for extension extendee
-	0,  // [0:63] is the sub-list for field type_name
+	22, // 33: model.SimulationStatistics.end_stats:type_name -> model.EndStats
+	20, // 34: model.SimulationStatistics.rotations:type_name -> model.RotationStats
+	4,  // 35: model.SimulationStatistics.dev_debug:type_name -> model.DevDebugData
+	2,  // 36: model.SignedSimulationStatistics.stats:type_name -> model.SimulationStatistics
+	5,  // 37: model.DevDebugData.seeded_dps:type_name -> model.DevDebugSeededDPSResult
+	26, // 38: model.ElementStats.elements:type_name -> model.ElementStats.ElementsEntry
+	27, // 39: model.TargetStats.targets:type_name -> model.TargetStats.TargetsEntry
+	28, // 40: model.SourceStats.sources:type_name -> model.SourceStats.SourcesEntry
+	7,  // 41: model.BucketStats.buckets:type_name -> model.DescriptiveStats
+	13, // 42: model.CharacterBucketStats.characters:type_name -> model.CharacterBuckets
+	7,  // 43: model.CharacterBuckets.buckets:type_name -> model.DescriptiveStats
+	29, // 44: model.TargetBucketStats.targets:type_name -> model.TargetBucketStats.TargetsEntry
+	16, // 45: model.TargetBuckets.overall:type_name -> model.TargetBucket
+	16, // 46: model.TargetBuckets.target:type_name -> model.TargetBucket
+	7,  // 47: model.FailedActions.insufficient_energy:type_name -> model.DescriptiveStats
+	7,  // 48: model.FailedActions.insufficient_stamina:type_name -> model.DescriptiveStats
+	7,  // 49: model.FailedActions.swap_cd:type_name -> model.DescriptiveStats
+	7,  // 50: model.FailedActions.skill_cd:type_name -> model.DescriptiveStats
+	7,  // 51: model.FailedActions.dash_cd:type_name -> model.DescriptiveStats
+	7,  // 52: model.FailedActions.burst_cd:type_name -> model.DescriptiveStats
+	30, // 53: model.ShieldInfo.hp:type_name -> model.ShieldInfo.HpEntry
+	7,  // 54: model.ShieldInfo.uptime:type_name -> model.DescriptiveStats
+	21, // 55: model.RotationStats.passes:type_name -> model.RotationPassStats
+	6,  // 56: model.RotationStats.dps:type_name -> model.OverviewStats
+	7,  // 57: model.RotationPassStats.damage:type_name -> model.DescriptiveStats
+	7,  // 58: model.RotationPassStats.duration:type_name -> model.DescriptiveStats
+	7,  // 59: model.RotationPassStats.dps:type_name -> model.DescriptiveStats
+	7,  // 60: model.RotationPassStats.start:type_name -> model.DescriptiveStats
+	7,  // 61: model.RotationPassStats.bursts:type_name -> model.DescriptiveStats
+	7,  // 62: model.EndStats.ending_energy:type_name -> model.DescriptiveStats
+	7,  // 63: model.SimulationStatistics.ElementDpsEntry.value:type_name -> model.DescriptiveStats
+	7,  // 64: model.SimulationStatistics.TargetDpsEntry.value:type_name -> model.DescriptiveStats
+	19, // 65: model.SimulationStatistics.ShieldsEntry.value:type_name -> model.ShieldInfo
+	7,  // 66: model.ElementStats.ElementsEntry.value:type_name -> model.DescriptiveStats
+	7,  // 67: model.TargetStats.TargetsEntry.value:type_name -> model.DescriptiveStats
+	7,  // 68: model.SourceStats.SourcesEntry.value:type_name -> model.DescriptiveStats
+	15, // 69: model.TargetBucketStats.TargetsEntry.value:type_name -> model.TargetBuckets
+	7,  // 70: model.ShieldInfo.HpEntry.value:type_name -> model.DescriptiveStats
+	71, // [71:71] is the sub-list for method output_type
+	71, // [71:71] is the sub-list for method input_type
+	71, // [71:71] is the sub-list for extension type_name
+	71, // [71:71] is the sub-list for extension extendee
+	0,  // [0:71] is the sub-list for field type_name
 }
 
 func init() { file_protos_model_result_proto_init() }
@@ -1933,7 +2126,7 @@ func file_protos_model_result_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_protos_model_result_proto_rawDesc), len(file_protos_model_result_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   29,
+			NumMessages:   31,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

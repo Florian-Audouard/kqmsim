@@ -107,6 +107,10 @@ export interface SimulationStatistics {
   end_stats?:
     | EndStats[]
     | undefined;
+  /** passes through the config's outermost loop; absent when the config has no loop */
+  rotations?:
+    | RotationStats
+    | undefined;
   /** --- optional dev debug data; not useful for anything else --- */
   dev_debug?: DevDebugData | undefined;
 }
@@ -255,6 +259,39 @@ export interface ShieldInfo {
 export interface ShieldInfo_HpEntry {
   key: string;
   value?: DescriptiveStats | undefined;
+}
+
+export interface RotationStats {
+  /** one entry per pass index across iterations; index 0 is the opener */
+  passes?:
+    | RotationPassStats[]
+    | undefined;
+  /** DPS of every complete pass after the opener, pooled across iterations */
+  dps?:
+    | OverviewStats
+    | undefined;
+  /** number of iterations whose config looped at least once */
+  iterations?: number | undefined;
+}
+
+export interface RotationPassStats {
+  /** iterations in which this pass completed before the fight ended */
+  complete?:
+    | number
+    | undefined;
+  /** iterations in which this pass was the last one, cut short by the fight end */
+  truncated?:
+    | number
+    | undefined;
+  /** over complete passes only; duration and start are in seconds */
+  damage?: DescriptiveStats | undefined;
+  duration?: DescriptiveStats | undefined;
+  dps?: DescriptiveStats | undefined;
+  start?:
+    | DescriptiveStats
+    | undefined;
+  /** bursts cast per character during the pass, by team position */
+  bursts?: DescriptiveStats[] | undefined;
 }
 
 export interface EndStats {
@@ -760,6 +797,7 @@ function createBaseSimulationStatistics(): SimulationStatistics {
     character_actions: [],
     target_aura_uptime: [],
     end_stats: [],
+    rotations: undefined,
     dev_debug: undefined,
   };
 }
@@ -885,6 +923,9 @@ export const SimulationStatistics: MessageFns<SimulationStatistics> = {
       for (const v of message.end_stats) {
         EndStats.encode(v!, writer.uint32(258).fork()).join();
       }
+    }
+    if (message.rotations !== undefined) {
+      RotationStats.encode(message.rotations, writer.uint32(266).fork()).join();
     }
     if (message.dev_debug !== undefined) {
       DevDebugData.encode(message.dev_debug, writer.uint32(802).fork()).join();
@@ -1206,6 +1247,14 @@ export const SimulationStatistics: MessageFns<SimulationStatistics> = {
             }
             continue;
           }
+          case 33: {
+            if (tag !== 266) {
+              break;
+            }
+
+            message.rotations = RotationStats.decode(reader, reader.uint32());
+            continue;
+          }
           case 100: {
             if (tag !== 802) {
               break;
@@ -1355,6 +1404,7 @@ export const SimulationStatistics: MessageFns<SimulationStatistics> = {
       end_stats: globalThis.Array.isArray(object?.end_stats)
         ? object.end_stats.map((e: any) => EndStats.fromJSON(e))
         : [],
+      rotations: isSet(object.rotations) ? RotationStats.fromJSON(object.rotations) : undefined,
       dev_debug: isSet(object.dev_debug) ? DevDebugData.fromJSON(object.dev_debug) : undefined,
     };
   },
@@ -1475,6 +1525,9 @@ export const SimulationStatistics: MessageFns<SimulationStatistics> = {
     if (message.end_stats?.length) {
       obj.end_stats = message.end_stats.map((e) => EndStats.toJSON(e));
     }
+    if (message.rotations !== undefined) {
+      obj.rotations = RotationStats.toJSON(message.rotations);
+    }
     if (message.dev_debug !== undefined) {
       obj.dev_debug = DevDebugData.toJSON(message.dev_debug);
     }
@@ -1554,6 +1607,9 @@ export const SimulationStatistics: MessageFns<SimulationStatistics> = {
     message.character_actions = object.character_actions?.map((e) => SourceStats.fromPartial(e)) || [];
     message.target_aura_uptime = object.target_aura_uptime?.map((e) => SourceStats.fromPartial(e)) || [];
     message.end_stats = object.end_stats?.map((e) => EndStats.fromPartial(e)) || [];
+    message.rotations = (object.rotations !== undefined && object.rotations !== null)
+      ? RotationStats.fromPartial(object.rotations)
+      : undefined;
     message.dev_debug = (object.dev_debug !== undefined && object.dev_debug !== null)
       ? DevDebugData.fromPartial(object.dev_debug)
       : undefined;
@@ -4280,6 +4336,302 @@ export const ShieldInfo_HpEntry: MessageFns<ShieldInfo_HpEntry> = {
     message.value = (object.value !== undefined && object.value !== null)
       ? DescriptiveStats.fromPartial(object.value)
       : undefined;
+    return message;
+  },
+};
+
+function createBaseRotationStats(): RotationStats {
+  return { passes: [], dps: undefined, iterations: 0 };
+}
+
+export const RotationStats: MessageFns<RotationStats> = {
+  encode(message: RotationStats, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.passes !== undefined && message.passes.length !== 0) {
+      for (const v of message.passes) {
+        RotationPassStats.encode(v!, writer.uint32(10).fork()).join();
+      }
+    }
+    if (message.dps !== undefined) {
+      OverviewStats.encode(message.dps, writer.uint32(18).fork()).join();
+    }
+    if (message.iterations !== undefined && message.iterations !== 0) {
+      writer.uint32(24).uint32(message.iterations);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): RotationStats {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseRotationStats();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break;
+            }
+
+            const el = RotationPassStats.decode(reader, reader.uint32());
+            if (el !== undefined) {
+              message.passes!.push(el);
+            }
+            continue;
+          }
+          case 2: {
+            if (tag !== 18) {
+              break;
+            }
+
+            message.dps = OverviewStats.decode(reader, reader.uint32());
+            continue;
+          }
+          case 3: {
+            if (tag !== 24) {
+              break;
+            }
+
+            message.iterations = reader.uint32();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): RotationStats {
+    return {
+      passes: globalThis.Array.isArray(object?.passes)
+        ? object.passes.map((e: any) => RotationPassStats.fromJSON(e))
+        : [],
+      dps: isSet(object.dps) ? OverviewStats.fromJSON(object.dps) : undefined,
+      iterations: isSet(object.iterations) ? globalThis.Number(object.iterations) : 0,
+    };
+  },
+
+  toJSON(message: RotationStats): unknown {
+    const obj: any = {};
+    if (message.passes?.length) {
+      obj.passes = message.passes.map((e) => RotationPassStats.toJSON(e));
+    }
+    if (message.dps !== undefined) {
+      obj.dps = OverviewStats.toJSON(message.dps);
+    }
+    if (message.iterations !== undefined && message.iterations !== 0) {
+      obj.iterations = Math.round(message.iterations);
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<RotationStats>, I>>(base?: I): RotationStats {
+    return RotationStats.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<RotationStats>, I>>(object: I): RotationStats {
+    const message = createBaseRotationStats();
+    message.passes = object.passes?.map((e) => RotationPassStats.fromPartial(e)) || [];
+    message.dps = (object.dps !== undefined && object.dps !== null) ? OverviewStats.fromPartial(object.dps) : undefined;
+    message.iterations = object.iterations ?? 0;
+    return message;
+  },
+};
+
+function createBaseRotationPassStats(): RotationPassStats {
+  return {
+    complete: 0,
+    truncated: 0,
+    damage: undefined,
+    duration: undefined,
+    dps: undefined,
+    start: undefined,
+    bursts: [],
+  };
+}
+
+export const RotationPassStats: MessageFns<RotationPassStats> = {
+  encode(message: RotationPassStats, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.complete !== undefined && message.complete !== 0) {
+      writer.uint32(8).uint32(message.complete);
+    }
+    if (message.truncated !== undefined && message.truncated !== 0) {
+      writer.uint32(16).uint32(message.truncated);
+    }
+    if (message.damage !== undefined) {
+      DescriptiveStats.encode(message.damage, writer.uint32(26).fork()).join();
+    }
+    if (message.duration !== undefined) {
+      DescriptiveStats.encode(message.duration, writer.uint32(34).fork()).join();
+    }
+    if (message.dps !== undefined) {
+      DescriptiveStats.encode(message.dps, writer.uint32(42).fork()).join();
+    }
+    if (message.start !== undefined) {
+      DescriptiveStats.encode(message.start, writer.uint32(50).fork()).join();
+    }
+    if (message.bursts !== undefined && message.bursts.length !== 0) {
+      for (const v of message.bursts) {
+        DescriptiveStats.encode(v!, writer.uint32(58).fork()).join();
+      }
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): RotationPassStats {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseRotationPassStats();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 8) {
+              break;
+            }
+
+            message.complete = reader.uint32();
+            continue;
+          }
+          case 2: {
+            if (tag !== 16) {
+              break;
+            }
+
+            message.truncated = reader.uint32();
+            continue;
+          }
+          case 3: {
+            if (tag !== 26) {
+              break;
+            }
+
+            message.damage = DescriptiveStats.decode(reader, reader.uint32());
+            continue;
+          }
+          case 4: {
+            if (tag !== 34) {
+              break;
+            }
+
+            message.duration = DescriptiveStats.decode(reader, reader.uint32());
+            continue;
+          }
+          case 5: {
+            if (tag !== 42) {
+              break;
+            }
+
+            message.dps = DescriptiveStats.decode(reader, reader.uint32());
+            continue;
+          }
+          case 6: {
+            if (tag !== 50) {
+              break;
+            }
+
+            message.start = DescriptiveStats.decode(reader, reader.uint32());
+            continue;
+          }
+          case 7: {
+            if (tag !== 58) {
+              break;
+            }
+
+            const el = DescriptiveStats.decode(reader, reader.uint32());
+            if (el !== undefined) {
+              message.bursts!.push(el);
+            }
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+
+  fromJSON(object: any): RotationPassStats {
+    return {
+      complete: isSet(object.complete) ? globalThis.Number(object.complete) : 0,
+      truncated: isSet(object.truncated) ? globalThis.Number(object.truncated) : 0,
+      damage: isSet(object.damage) ? DescriptiveStats.fromJSON(object.damage) : undefined,
+      duration: isSet(object.duration) ? DescriptiveStats.fromJSON(object.duration) : undefined,
+      dps: isSet(object.dps) ? DescriptiveStats.fromJSON(object.dps) : undefined,
+      start: isSet(object.start) ? DescriptiveStats.fromJSON(object.start) : undefined,
+      bursts: globalThis.Array.isArray(object?.bursts)
+        ? object.bursts.map((e: any) => DescriptiveStats.fromJSON(e))
+        : [],
+    };
+  },
+
+  toJSON(message: RotationPassStats): unknown {
+    const obj: any = {};
+    if (message.complete !== undefined && message.complete !== 0) {
+      obj.complete = Math.round(message.complete);
+    }
+    if (message.truncated !== undefined && message.truncated !== 0) {
+      obj.truncated = Math.round(message.truncated);
+    }
+    if (message.damage !== undefined) {
+      obj.damage = DescriptiveStats.toJSON(message.damage);
+    }
+    if (message.duration !== undefined) {
+      obj.duration = DescriptiveStats.toJSON(message.duration);
+    }
+    if (message.dps !== undefined) {
+      obj.dps = DescriptiveStats.toJSON(message.dps);
+    }
+    if (message.start !== undefined) {
+      obj.start = DescriptiveStats.toJSON(message.start);
+    }
+    if (message.bursts?.length) {
+      obj.bursts = message.bursts.map((e) => DescriptiveStats.toJSON(e));
+    }
+    return obj;
+  },
+
+  create<I extends Exact<DeepPartial<RotationPassStats>, I>>(base?: I): RotationPassStats {
+    return RotationPassStats.fromPartial(base ?? ({} as any));
+  },
+  fromPartial<I extends Exact<DeepPartial<RotationPassStats>, I>>(object: I): RotationPassStats {
+    const message = createBaseRotationPassStats();
+    message.complete = object.complete ?? 0;
+    message.truncated = object.truncated ?? 0;
+    message.damage = (object.damage !== undefined && object.damage !== null)
+      ? DescriptiveStats.fromPartial(object.damage)
+      : undefined;
+    message.duration = (object.duration !== undefined && object.duration !== null)
+      ? DescriptiveStats.fromPartial(object.duration)
+      : undefined;
+    message.dps = (object.dps !== undefined && object.dps !== null)
+      ? DescriptiveStats.fromPartial(object.dps)
+      : undefined;
+    message.start = (object.start !== undefined && object.start !== null)
+      ? DescriptiveStats.fromPartial(object.start)
+      : undefined;
+    message.bursts = object.bursts?.map((e) => DescriptiveStats.fromPartial(e)) || [];
     return message;
   },
 };

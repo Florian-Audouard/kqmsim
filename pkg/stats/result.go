@@ -37,6 +37,21 @@ type Result struct {
 	TargetOverlap bool              `json:"target_overlap" msg:"target_overlap"`
 
 	EndStats []EndStats `json:"end_stats" msg:"end_stats"`
+
+	// Rotations holds one entry per pass through the config's outermost loop,
+	// index 0 being the opener. Empty when the config has no loop.
+	Rotations []RotationPass `json:"rotations" msg:"rotations"`
+}
+
+// RotationPass is one pass of the config's outermost loop (or the opener).
+type RotationPass struct {
+	Start  int     `json:"start"  msg:"start"` // frame the pass's first action was queued
+	End    int     `json:"end"    msg:"end"`   // next pass's start, or fight end
+	Damage float64 `json:"damage" msg:"damage"`
+	// Truncated marks the last pass, cut short by the end of the fight.
+	Truncated bool `json:"truncated" msg:"truncated"`
+	// Bursts counts the bursts each character cast during the pass, by team position.
+	Bursts []int `json:"bursts" msg:"bursts"`
 }
 
 type CharacterResult struct {

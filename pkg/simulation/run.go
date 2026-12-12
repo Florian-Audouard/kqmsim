@@ -83,6 +83,7 @@ func (s *Simulation) gatherResult() stats.Result {
 		Characters:  make([]stats.CharacterResult, len(s.C.Player.Chars())),
 		Enemies:     make([]stats.EnemyResult, s.C.Combat.EnemyCount()),
 		EndStats:    make([]stats.EndStats, len(s.C.Player.Chars())),
+		Rotations:   s.rotations.result(s.C.F, s.C.Combat.TotalDamage),
 	}
 
 	for i := range s.cfg.Characters {
@@ -135,6 +136,7 @@ func queuePhase(s *Simulation) (stateFn, error) {
 		// we do the same skip here as if eval doesn't have any more ations
 		return s.advanceFrames(1, queuePhase)
 	}
+	s.rotations.observe(next.Pass, s.C.F, s.C.Combat.TotalDamage)
 	// handle sleep here since it's just a frame skip before requeing next
 	if next.Action == action.ActionWait {
 		return s.handleWait(next)
@@ -254,6 +256,9 @@ func executeActionPhase(s *Simulation) (stateFn, error) {
 		return nil, s.actionFault(q, err)
 	}
 	s.recent.push(s.C.F, q)
+	if q.Action == action.ActionBurst {
+		s.rotations.burst(s.C.Player.Active())
+	}
 	// TODO: this check here is probably unnecessary
 	if l := s.popQueue(); l > 0 {
 		// don't go back to queue if there are more actions already queued
