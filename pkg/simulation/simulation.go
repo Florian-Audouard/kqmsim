@@ -22,6 +22,8 @@ type Simulation struct {
 	collectors    []stats.Collector
 	// last actions executed, reported when an action fails
 	recent recentActions
+	// passes of the config's outermost loop
+	rotations rotationTracker
 
 	// track previous action, when it was used at, and the earliest
 	// useable frame for all other chained actions
@@ -86,6 +88,7 @@ func New(cfg *info.ActionList, eval action.Evaluator, c *core.Core) (*Simulation
 	}
 
 	s.eval = eval
+	s.rotations = newRotationTracker(len(cfg.Characters))
 
 	return s, nil
 }

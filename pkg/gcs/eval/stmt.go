@@ -138,7 +138,21 @@ func (e *Eval) evalIfStmt(i *ast.IfStmt, env *Env) (Obj, error) {
 	return &null{}, nil
 }
 
+// enterLoop marks the start of a loop statement and reports whether it is an
+// outermost loop, whose body restarts count as rotation passes.
+func (e *Eval) enterLoop() bool {
+	top := e.loopDepth == 0 && e.fnDepth == 0
+	e.loopDepth++
+	return top
+}
+
+func (e *Eval) exitLoop() {
+	e.loopDepth--
+}
+
 func (e *Eval) evalWhileStmt(w *ast.WhileStmt, env *Env) (Obj, error) {
+	top := e.enterLoop()
+	defer e.exitLoop()
 	for {
 		// if condition is false, break
 		cond, err := e.evalExpr(w.Condition, env)
@@ -149,6 +163,9 @@ func (e *Eval) evalWhileStmt(w *ast.WhileStmt, env *Env) (Obj, error) {
 			break
 		}
 
+		if top {
+			e.pass++
+		}
 		// execute block
 		res, err := e.evalBlock(w.WhileBlock, env)
 		if err != nil {
@@ -164,6 +181,8 @@ func (e *Eval) evalWhileStmt(w *ast.WhileStmt, env *Env) (Obj, error) {
 }
 
 func (e *Eval) evalForStmt(f *ast.ForStmt, env *Env) (Obj, error) {
+	top := e.enterLoop()
+	defer e.exitLoop()
 	scope := NewEnv(env)
 	if f.Init != nil {
 		e.evalStmt(f.Init, scope)
@@ -181,6 +200,9 @@ func (e *Eval) evalForStmt(f *ast.ForStmt, env *Env) (Obj, error) {
 			}
 		}
 
+		if top {
+			e.pass++
+		}
 		// execute block
 		res, err := e.evalBlock(f.Body, scope)
 		if err != nil {

@@ -3376,6 +3376,25 @@ func (z *Result) DecodeMsg(dc *msgp.Reader) (err error) {
 					}
 				}
 			}
+		case "rotations":
+			var zb0010 uint32
+			zb0010, err = dc.ReadArrayHeader()
+			if err != nil {
+				err = msgp.WrapError(err, "Rotations")
+				return
+			}
+			if cap(z.Rotations) >= int(zb0010) {
+				z.Rotations = (z.Rotations)[:zb0010]
+			} else {
+				z.Rotations = make([]RotationPass, zb0010)
+			}
+			for za0007 := range z.Rotations {
+				err = z.Rotations[za0007].DecodeMsg(dc)
+				if err != nil {
+					err = msgp.WrapError(err, "Rotations", za0007)
+					return
+				}
+			}
 		default:
 			err = dc.Skip()
 			if err != nil {
@@ -3389,9 +3408,9 @@ func (z *Result) DecodeMsg(dc *msgp.Reader) (err error) {
 
 // EncodeMsg implements msgp.Encodable
 func (z *Result) EncodeMsg(en *msgp.Writer) (err error) {
-	// map header, size 12
+	// map header, size 13
 	// write "seed"
-	err = en.Append(0x8c, 0xa4, 0x73, 0x65, 0x65, 0x64)
+	err = en.Append(0x8d, 0xa4, 0x73, 0x65, 0x65, 0x64)
 	if err != nil {
 		return
 	}
@@ -3584,15 +3603,32 @@ func (z *Result) EncodeMsg(en *msgp.Writer) (err error) {
 			return
 		}
 	}
+	// write "rotations"
+	err = en.Append(0xa9, 0x72, 0x6f, 0x74, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x73)
+	if err != nil {
+		return
+	}
+	err = en.WriteArrayHeader(uint32(len(z.Rotations)))
+	if err != nil {
+		err = msgp.WrapError(err, "Rotations")
+		return
+	}
+	for za0007 := range z.Rotations {
+		err = z.Rotations[za0007].EncodeMsg(en)
+		if err != nil {
+			err = msgp.WrapError(err, "Rotations", za0007)
+			return
+		}
+	}
 	return
 }
 
 // MarshalMsg implements msgp.Marshaler
 func (z *Result) MarshalMsg(b []byte) (o []byte, err error) {
 	o = msgp.Require(b, z.Msgsize())
-	// map header, size 12
+	// map header, size 13
 	// string "seed"
-	o = append(o, 0x8c, 0xa4, 0x73, 0x65, 0x65, 0x64)
+	o = append(o, 0x8d, 0xa4, 0x73, 0x65, 0x65, 0x64)
 	o = msgp.AppendUint64(o, z.Seed)
 	// string "duration"
 	o = append(o, 0xa8, 0x64, 0x75, 0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e)
@@ -3668,6 +3704,16 @@ func (z *Result) MarshalMsg(b []byte) (o []byte, err error) {
 		// string "ending_energy"
 		o = append(o, 0x81, 0xad, 0x65, 0x6e, 0x64, 0x69, 0x6e, 0x67, 0x5f, 0x65, 0x6e, 0x65, 0x72, 0x67, 0x79)
 		o = msgp.AppendFloat64(o, z.EndStats[za0006].EndingEnergy)
+	}
+	// string "rotations"
+	o = append(o, 0xa9, 0x72, 0x6f, 0x74, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x73)
+	o = msgp.AppendArrayHeader(o, uint32(len(z.Rotations)))
+	for za0007 := range z.Rotations {
+		o, err = z.Rotations[za0007].MarshalMsg(o)
+		if err != nil {
+			err = msgp.WrapError(err, "Rotations", za0007)
+			return
+		}
 	}
 	return
 }
@@ -3898,6 +3944,25 @@ func (z *Result) UnmarshalMsg(bts []byte) (o []byte, err error) {
 					}
 				}
 			}
+		case "rotations":
+			var zb0010 uint32
+			zb0010, bts, err = msgp.ReadArrayHeaderBytes(bts)
+			if err != nil {
+				err = msgp.WrapError(err, "Rotations")
+				return
+			}
+			if cap(z.Rotations) >= int(zb0010) {
+				z.Rotations = (z.Rotations)[:zb0010]
+			} else {
+				z.Rotations = make([]RotationPass, zb0010)
+			}
+			for za0007 := range z.Rotations {
+				bts, err = z.Rotations[za0007].UnmarshalMsg(bts)
+				if err != nil {
+					err = msgp.WrapError(err, "Rotations", za0007)
+					return
+				}
+			}
 		default:
 			bts, err = msgp.Skip(bts)
 			if err != nil {
@@ -3920,7 +3985,249 @@ func (z *Result) Msgsize() (s int) {
 	for za0005 := range z.Enemies {
 		s += z.Enemies[za0005].Msgsize()
 	}
-	s += 15 + msgp.BoolSize + 10 + msgp.ArrayHeaderSize + (len(z.EndStats) * (15 + msgp.Float64Size))
+	s += 15 + msgp.BoolSize + 10 + msgp.ArrayHeaderSize + (len(z.EndStats) * (15 + msgp.Float64Size)) + 10 + msgp.ArrayHeaderSize
+	for za0007 := range z.Rotations {
+		s += z.Rotations[za0007].Msgsize()
+	}
+	return
+}
+
+// DecodeMsg implements msgp.Decodable
+func (z *RotationPass) DecodeMsg(dc *msgp.Reader) (err error) {
+	var field []byte
+	_ = field
+	var zb0001 uint32
+	zb0001, err = dc.ReadMapHeader()
+	if err != nil {
+		err = msgp.WrapError(err)
+		return
+	}
+	for zb0001 > 0 {
+		zb0001--
+		field, err = dc.ReadMapKeyPtr()
+		if err != nil {
+			err = msgp.WrapError(err)
+			return
+		}
+		switch msgp.UnsafeString(field) {
+		case "start":
+			z.Start, err = dc.ReadInt()
+			if err != nil {
+				err = msgp.WrapError(err, "Start")
+				return
+			}
+		case "end":
+			z.End, err = dc.ReadInt()
+			if err != nil {
+				err = msgp.WrapError(err, "End")
+				return
+			}
+		case "damage":
+			z.Damage, err = dc.ReadFloat64()
+			if err != nil {
+				err = msgp.WrapError(err, "Damage")
+				return
+			}
+		case "truncated":
+			z.Truncated, err = dc.ReadBool()
+			if err != nil {
+				err = msgp.WrapError(err, "Truncated")
+				return
+			}
+		case "bursts":
+			var zb0002 uint32
+			zb0002, err = dc.ReadArrayHeader()
+			if err != nil {
+				err = msgp.WrapError(err, "Bursts")
+				return
+			}
+			if cap(z.Bursts) >= int(zb0002) {
+				z.Bursts = (z.Bursts)[:zb0002]
+			} else {
+				z.Bursts = make([]int, zb0002)
+			}
+			for za0001 := range z.Bursts {
+				z.Bursts[za0001], err = dc.ReadInt()
+				if err != nil {
+					err = msgp.WrapError(err, "Bursts", za0001)
+					return
+				}
+			}
+		default:
+			err = dc.Skip()
+			if err != nil {
+				err = msgp.WrapError(err)
+				return
+			}
+		}
+	}
+	return
+}
+
+// EncodeMsg implements msgp.Encodable
+func (z *RotationPass) EncodeMsg(en *msgp.Writer) (err error) {
+	// map header, size 5
+	// write "start"
+	err = en.Append(0x85, 0xa5, 0x73, 0x74, 0x61, 0x72, 0x74)
+	if err != nil {
+		return
+	}
+	err = en.WriteInt(z.Start)
+	if err != nil {
+		err = msgp.WrapError(err, "Start")
+		return
+	}
+	// write "end"
+	err = en.Append(0xa3, 0x65, 0x6e, 0x64)
+	if err != nil {
+		return
+	}
+	err = en.WriteInt(z.End)
+	if err != nil {
+		err = msgp.WrapError(err, "End")
+		return
+	}
+	// write "damage"
+	err = en.Append(0xa6, 0x64, 0x61, 0x6d, 0x61, 0x67, 0x65)
+	if err != nil {
+		return
+	}
+	err = en.WriteFloat64(z.Damage)
+	if err != nil {
+		err = msgp.WrapError(err, "Damage")
+		return
+	}
+	// write "truncated"
+	err = en.Append(0xa9, 0x74, 0x72, 0x75, 0x6e, 0x63, 0x61, 0x74, 0x65, 0x64)
+	if err != nil {
+		return
+	}
+	err = en.WriteBool(z.Truncated)
+	if err != nil {
+		err = msgp.WrapError(err, "Truncated")
+		return
+	}
+	// write "bursts"
+	err = en.Append(0xa6, 0x62, 0x75, 0x72, 0x73, 0x74, 0x73)
+	if err != nil {
+		return
+	}
+	err = en.WriteArrayHeader(uint32(len(z.Bursts)))
+	if err != nil {
+		err = msgp.WrapError(err, "Bursts")
+		return
+	}
+	for za0001 := range z.Bursts {
+		err = en.WriteInt(z.Bursts[za0001])
+		if err != nil {
+			err = msgp.WrapError(err, "Bursts", za0001)
+			return
+		}
+	}
+	return
+}
+
+// MarshalMsg implements msgp.Marshaler
+func (z *RotationPass) MarshalMsg(b []byte) (o []byte, err error) {
+	o = msgp.Require(b, z.Msgsize())
+	// map header, size 5
+	// string "start"
+	o = append(o, 0x85, 0xa5, 0x73, 0x74, 0x61, 0x72, 0x74)
+	o = msgp.AppendInt(o, z.Start)
+	// string "end"
+	o = append(o, 0xa3, 0x65, 0x6e, 0x64)
+	o = msgp.AppendInt(o, z.End)
+	// string "damage"
+	o = append(o, 0xa6, 0x64, 0x61, 0x6d, 0x61, 0x67, 0x65)
+	o = msgp.AppendFloat64(o, z.Damage)
+	// string "truncated"
+	o = append(o, 0xa9, 0x74, 0x72, 0x75, 0x6e, 0x63, 0x61, 0x74, 0x65, 0x64)
+	o = msgp.AppendBool(o, z.Truncated)
+	// string "bursts"
+	o = append(o, 0xa6, 0x62, 0x75, 0x72, 0x73, 0x74, 0x73)
+	o = msgp.AppendArrayHeader(o, uint32(len(z.Bursts)))
+	for za0001 := range z.Bursts {
+		o = msgp.AppendInt(o, z.Bursts[za0001])
+	}
+	return
+}
+
+// UnmarshalMsg implements msgp.Unmarshaler
+func (z *RotationPass) UnmarshalMsg(bts []byte) (o []byte, err error) {
+	var field []byte
+	_ = field
+	var zb0001 uint32
+	zb0001, bts, err = msgp.ReadMapHeaderBytes(bts)
+	if err != nil {
+		err = msgp.WrapError(err)
+		return
+	}
+	for zb0001 > 0 {
+		zb0001--
+		field, bts, err = msgp.ReadMapKeyZC(bts)
+		if err != nil {
+			err = msgp.WrapError(err)
+			return
+		}
+		switch msgp.UnsafeString(field) {
+		case "start":
+			z.Start, bts, err = msgp.ReadIntBytes(bts)
+			if err != nil {
+				err = msgp.WrapError(err, "Start")
+				return
+			}
+		case "end":
+			z.End, bts, err = msgp.ReadIntBytes(bts)
+			if err != nil {
+				err = msgp.WrapError(err, "End")
+				return
+			}
+		case "damage":
+			z.Damage, bts, err = msgp.ReadFloat64Bytes(bts)
+			if err != nil {
+				err = msgp.WrapError(err, "Damage")
+				return
+			}
+		case "truncated":
+			z.Truncated, bts, err = msgp.ReadBoolBytes(bts)
+			if err != nil {
+				err = msgp.WrapError(err, "Truncated")
+				return
+			}
+		case "bursts":
+			var zb0002 uint32
+			zb0002, bts, err = msgp.ReadArrayHeaderBytes(bts)
+			if err != nil {
+				err = msgp.WrapError(err, "Bursts")
+				return
+			}
+			if cap(z.Bursts) >= int(zb0002) {
+				z.Bursts = (z.Bursts)[:zb0002]
+			} else {
+				z.Bursts = make([]int, zb0002)
+			}
+			for za0001 := range z.Bursts {
+				z.Bursts[za0001], bts, err = msgp.ReadIntBytes(bts)
+				if err != nil {
+					err = msgp.WrapError(err, "Bursts", za0001)
+					return
+				}
+			}
+		default:
+			bts, err = msgp.Skip(bts)
+			if err != nil {
+				err = msgp.WrapError(err)
+				return
+			}
+		}
+	}
+	o = bts
+	return
+}
+
+// Msgsize returns an upper bound estimate of the number of bytes occupied by the serialized message
+func (z *RotationPass) Msgsize() (s int) {
+	s = 1 + 6 + msgp.IntSize + 4 + msgp.IntSize + 7 + msgp.Float64Size + 10 + msgp.BoolSize + 7 + msgp.ArrayHeaderSize + (len(z.Bursts) * (msgp.IntSize))
 	return
 }
 

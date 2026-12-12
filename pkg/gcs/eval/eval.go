@@ -25,6 +25,14 @@ type Eval struct {
 	err error
 
 	isTerminated bool
+
+	// rotation tracking: pass is the number of times the body of an outermost
+	// loop (a while/for not nested in another loop or in a user function) has
+	// started. 0 is the opener, before the first pass. Every action sent
+	// carries the pass it was queued in.
+	pass      int
+	loopDepth int
+	fnDepth   int
 }
 
 type Env struct {
@@ -159,6 +167,7 @@ func (e *Eval) waitForNext() error {
 }
 
 func (e *Eval) sendWork(w *action.Eval) {
+	w.Pass = e.pass
 	e.work <- w
 }
 

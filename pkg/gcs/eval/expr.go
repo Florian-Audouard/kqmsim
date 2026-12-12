@@ -97,7 +97,9 @@ func (e *Eval) evalCallExpr(c *ast.CallExpr, env *Env) (Obj, error) {
 		}
 		local.varMap[v.Value] = &param
 	}
+	e.fnDepth++
 	res, err := e.evalBlock(fn.Body, local)
+	e.fnDepth--
 	if err != nil {
 		return nil, err
 	}
