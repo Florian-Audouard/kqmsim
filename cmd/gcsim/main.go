@@ -43,6 +43,7 @@ type opts struct {
 	cpuprofile       string
 	memprofile       string
 	update           bool
+	seed             *int64 // fixed base seed for the run; nil means random
 }
 
 const (
@@ -86,6 +87,14 @@ can be viewed in the browser via "go tool pprof -http=localhost:3000 cpu.prof" (
 	flag.StringVar(&opt.memprofile, "memprofile", "", `write memory profile to a file. supply file path (otherwise empty string for disabled). 
 can be viewed in the browser via "go tool pprof -http=localhost:3000 mem.prof" (insert your desired host/port/filename, requires Graphviz)`)
 	flag.BoolVar(&opt.update, "update", false, "run autoupdater (default: false)")
+	flag.Func("seed", "fixed base seed (int64) for a reproducible run: iteration i always replays the same fight, whatever the worker count. Overrides the config's \"options seed=...\". default random", func(v string) error {
+		s, err := strconv.ParseInt(v, 10, 64)
+		if err != nil {
+			return err
+		}
+		opt.seed = &s
+		return nil
+	})
 
 	flag.Parse()
 
@@ -154,6 +163,7 @@ can be viewed in the browser via "go tool pprof -http=localhost:3000 mem.prof" (
 		ConfigPath:       opt.config,
 		ResultSaveToPath: opt.out,
 		GZIPResult:       opt.gz,
+		Seed:             opt.seed,
 	}
 
 	if opt.substatOptim {
