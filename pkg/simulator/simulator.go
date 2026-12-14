@@ -31,6 +31,7 @@ type Options struct {
 	ResultSaveToPath string // file name (excluding ext) to save the result file; if "" then nothing is saved to file
 	GZIPResult       bool   // should the result file be gzipped; only if ResultSaveToPath is not ""
 	ConfigPath       string // path to the config file to read
+	Seed             *int64 // if set, overrides the config's seed option (see IterationSeed)
 }
 
 var (
@@ -103,7 +104,33 @@ func Run(ctx context.Context, opts Options) (*model.SimulationResult, error) {
 // TODO: cfg string should be in the action list instead
 // TODO: need to add a context here to avoid infinite looping
 func RunWithConfig(ctx context.Context, file *ast.File, cfg string, simcfg *info.ActionList, gcsl ast.Node, opts Options, start time.Time) (*model.SimulationResult, error) {
+	if opts.Seed != nil {
+		simcfg.Settings.FixedSeed = true
+		simcfg.Settings.Seed = *opts.Seed
+	}
+	if simcfg.Settings.FixedSeed {
+		base := simcfg.Settings.Seed
+		i := 0
+		seedFunc := func() int64 {
+			s := IterationSeed(base, i)
+			i++
+			return s
+		}
+		return run(ctx, file, cfg, simcfg, gcsl, seedFunc)
+	}
 	return run(ctx, file, cfg, simcfg, gcsl, CryptoRandSeed)
+}
+
+// IterationSeed is the seed of iteration i (counted from 0) of a run with a
+// fixed base seed. It depends only on base and i, so two runs sharing a base
+// seed replay the same fights iteration by iteration (common random numbers),
+// whatever their worker count. The splitmix64 finalizer keeps neighbouring
+// iterations' seeds unrelated.
+func IterationSeed(base int64, i int) int64 {
+	z := uint64(base) + uint64(i)*0x9e3779b97f4a7c15
+	z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9
+	z = (z ^ (z >> 27)) * 0x94d049bb133111eb
+	return int64(z ^ (z >> 31))
 }
 
 func RunWithSeededConfig(ctx context.Context, file *ast.File, cfg string, simcfg *info.ActionList, gcsl ast.Node, seeds []int64) (*model.SimulationResult, error) {
@@ -139,33 +166,56 @@ func run(ctx context.Context, file *ast.File, cfg string, simcfg *info.ActionLis
 	pool := worker.New(simcfg.Settings.NumberOfWorkers, respCh, errCh)
 	pool.StopCh = make(chan bool)
 
+	// make all the seeds up front: results are aggregated in this order
+	seeds := make([]int64, simcfg.Settings.Iterations)
+	for i := range seeds {
+		seeds[i] = seedFunc()
+	}
+
 	// spin off a go func that will queue jobs for as long as the total queued < iter
 	// this should block as queue gets full
 	go func() {
-		// make all the seeds
-		wip := 0
-		for wip < simcfg.Settings.Iterations {
-			pool.QueueCh <- worker.Job{
+		for _, seed := range seeds {
+			select {
+			case pool.QueueCh <- worker.Job{
 				File:    file,
 				Cfg:     simcfg.Copy(),
 				Actions: gcsl.Copy(),
-				Seed:    seedFunc(),
+				Seed:    seed,
+			}:
+			case <-pool.StopCh:
+				return
 			}
-			wip++
 		}
 	}()
 
 	defer close(pool.StopCh)
 
-	// start reading respCh, queueing a new job until wip == number of iterations
+	// start reading respCh until every iteration is aggregated. Workers finish
+	// out of order; results are held until all earlier iterations are in, so
+	// aggregation (float sums, min/max ties) does not depend on scheduling.
 	count := 0
+	pending := make(map[uint64][]stats.Result)
 	for count < simcfg.Settings.Iterations {
 		select {
 		case result := <-respCh:
-			for _, a := range aggregators {
-				a.Add(result)
+			pending[result.Seed] = append(pending[result.Seed], result)
+			for count < len(seeds) {
+				key := uint64(seeds[count])
+				held := pending[key]
+				if len(held) == 0 {
+					break
+				}
+				for _, a := range aggregators {
+					a.Add(held[0])
+				}
+				if len(held) == 1 {
+					delete(pending, key)
+				} else {
+					pending[key] = held[1:]
+				}
+				count += 1
 			}
-			count += 1
 		case err := <-errCh:
 			// error encountered
 			return &model.SimulationResult{}, err
@@ -177,6 +227,10 @@ func run(ctx context.Context, file *ast.File, cfg string, simcfg *info.ActionLis
 	result, err := GenerateResult(cfg, simcfg)
 	if err != nil {
 		return result, err
+	}
+	if simcfg.Settings.FixedSeed && len(seeds) > 0 {
+		// the sample replays the first iteration rather than a random one
+		result.SampleSeed = strconv.FormatUint(uint64(seeds[0]), 10)
 	}
 
 	// generate final agg results

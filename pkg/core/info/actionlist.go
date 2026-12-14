@@ -52,6 +52,11 @@ type SimulatorSettings struct {
 	Delays          Delays `json:"delays"`
 	// Specify which stats to collect. An empty/nil slice enables all
 	CollectStats []string `json:"-"`
+	// FixedSeed makes a multi-iteration run reproducible: iteration i is
+	// seeded from Seed and i alone (see simulator.IterationSeed), whatever
+	// the worker count. When false, every iteration draws a random seed.
+	FixedSeed bool  `json:"-"`
+	Seed      int64 `json:"-"`
 }
 
 type Delays struct {

@@ -3,6 +3,7 @@ package parser
 import (
 	"errors"
 	"fmt"
+	"strconv"
 
 	"github.com/genshinsim/gcsim/pkg/gcs/ast"
 )
@@ -35,6 +36,12 @@ func parseOptions(p *Parser) (parseFn, error) {
 				n, err = p.acceptSeqReturnLast(ast.ItemAssign, ast.ItemNumber)
 				if err == nil {
 					p.res.Settings.Duration, err = itemNumberToFloat64(n)
+				}
+			case "seed":
+				n, err = p.acceptSeqReturnLast(ast.ItemAssign, ast.ItemNumber)
+				if err == nil {
+					p.res.Settings.Seed, err = strconv.ParseInt(n.Val, 10, 64)
+					p.res.Settings.FixedSeed = err == nil
 				}
 			case "workers":
 				n, err = p.acceptSeqReturnLast(ast.ItemAssign, ast.ItemNumber)
