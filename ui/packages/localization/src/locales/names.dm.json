@@ -909,7 +909,9 @@
       "wineandsong": "暗巷的酒与诗",
       "wolffang": "狼牙",
       "wolfsgravestone": "狼的末路",
-      "xiphosmoonlight": "西福斯的月光"
+      "xiphosmoonlight": "西福斯的月光",
+      "silverlight": "银釭",
+      "torrentsofspring": "春潮"
     }
   },
   "English": {
@@ -1822,7 +1824,9 @@
       "wineandsong": "Wine and Song",
       "wolffang": "Wolf-Fang",
       "wolfsgravestone": "Wolf's Gravestone",
-      "xiphosmoonlight": "Xiphos' Moonlight"
+      "xiphosmoonlight": "Xiphos' Moonlight",
+      "silverlight": "Silver Light",
+      "torrentsofspring": "Torrents of Spring"
     }
   },
   "German": {
@@ -2735,7 +2739,8 @@
       "wineandsong": "Wein und Gesang in den Gassen",
       "wolffang": "Wolfszahn",
       "wolfsgravestone": "Wolfsgrab",
-      "xiphosmoonlight": "Mondlicht von Xiphos"
+      "xiphosmoonlight": "Mondlicht von Xiphos",
+      "silverlight": "Silberlampe"
     }
   },
   "Japanese": {
@@ -3648,7 +3653,9 @@
       "wineandsong": "ダークアレイの酒と詩",
       "wolffang": "狼牙",
       "wolfsgravestone": "狼の末路",
-      "xiphosmoonlight": "サイフォスの月明かり"
+      "xiphosmoonlight": "サイフォスの月明かり",
+      "silverlight": "銀灯",
+      "torrentsofspring": "春の水"
     }
   },
   "Korean": {
@@ -4561,7 +4568,9 @@
       "wineandsong": "뒷골목의 술과 시",
       "wolffang": "늑대 송곳니",
       "wolfsgravestone": "늑대의 말로",
-      "xiphosmoonlight": "크시포스의 달빛"
+      "xiphosmoonlight": "크시포스의 달빛",
+      "silverlight": "은강검",
+      "torrentsofspring": "봄의 파도"
     }
   },
   "Russian": {
@@ -5474,7 +5483,8 @@
       "wineandsong": "Вино и песни",
       "wolffang": "Волчий клык",
       "wolfsgravestone": "Волчья погибель",
-      "xiphosmoonlight": "Лунное сияние ксифоса"
+      "xiphosmoonlight": "Лунное сияние ксифоса",
+      "silverlight": "Серебряный свет"
     }
   },
   "Spanish": {
@@ -6387,7 +6397,8 @@
       "wineandsong": "Vino y Poesía",
       "wolffang": "Colmillo Lupino",
       "wolfsgravestone": "Lápida del Lobo",
-      "xiphosmoonlight": "Luz Lunar de Xifos"
+      "xiphosmoonlight": "Luz Lunar de Xifos",
+      "silverlight": "Luz Plateada"
     }
   }
 }
