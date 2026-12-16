@@ -32,7 +32,7 @@ abilities:
   - name: skill
     params:
       hold: 0 for Tap (default), 1 for Hold.
-      unseal: Index of character to unseal (Doom). Starts at 1. Optional in Honor: a plain skill unseals the first sealed teammate in party order.
+      unseal: "Index of character to unseal (Doom). Starts at 1. Optional in Honor: a plain skill unseals the first sealed teammate in party order."
 
 talents:
   - attack:
