@@ -31,7 +31,7 @@ var (
 	skillTriumphFrames []int
 
 	skillDoomFrames   [3][]int
-	skillDoomHitmarks = [3][]int{{5, 10, 15, 25, 30, 35}, {19}, {74}}
+	skillDoomHitmarks = [3][]int{{5, 10, 15, 25, 30, 35}, {24}, {74}}
 )
 
 func init() {
@@ -41,8 +41,10 @@ func init() {
 
 	skillTriumphFrames = frames.InitAbilSlice(26)
 
-	skillDoomFrames[0] = frames.InitAbilSlice(34)
-	skillDoomFrames[1] = frames.InitAbilSlice(45)
+	// measured in game: a click 34/45 f after Doom is dropped, 43/54 f lands every time
+	// (minus the ~2 f of input jitter the macro export adds back)
+	skillDoomFrames[0] = frames.InitAbilSlice(41)
+	skillDoomFrames[1] = frames.InitAbilSlice(52)
 	skillDoomFrames[2] = frames.InitAbilSlice(100)
 }
 

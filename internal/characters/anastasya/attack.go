@@ -15,8 +15,11 @@ var (
 	attackFrames   [][]int
 	attackHitmarks = [][]int{{17}, {25}, {11, 26}, {15, 24, 35}, {17}}
 
-	attackHonorFrames      [][]int
-	attackHonorHitmarks    = [][]int{{8}, {6, 6 + 14}, {14}, {12, 12 + 8, 12 + 8 + 10}, {32, 32, 32}}
+	attackHonorFrames [][]int
+	// N3 and N4 hitmarks measured in game (hit packets, 60 fps): N3's hits land ~19/34/42 f after
+	// the press is read and N4's three hits are spread ~9 f apart, not on one frame; a dash at
+	// 42 f cuts N4's second and third hits, so N4 cannot be cancelled before its last hit.
+	attackHonorHitmarks    = [][]int{{8}, {6, 6 + 14}, {14}, {19, 34, 42}, {41, 50, 59}}
 	attackHonorHitHaltTime = []float64{0.02, 0.03, 0.03, 0.03, 0.03}
 )
 
@@ -37,7 +40,7 @@ func init() {
 	attackHonorFrames[1] = frames.InitNormalCancelSlice(attackHonorHitmarks[1][1], 28)
 	attackHonorFrames[2] = frames.InitNormalCancelSlice(attackHonorHitmarks[2][0], 26)
 	attackHonorFrames[3] = frames.InitNormalCancelSlice(attackHonorHitmarks[3][2], 40)
-	attackHonorFrames[4] = frames.InitNormalCancelSlice(attackHonorHitmarks[4][0], 72)
+	attackHonorFrames[4] = frames.InitNormalCancelSlice(attackHonorHitmarks[4][2], 80)
 }
 
 func (c *char) Attack(p map[string]int) (action.Info, error) {
