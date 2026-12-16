@@ -61,6 +61,12 @@ func (c *char) ActionReady(a action.Action, p map[string]int) (bool, action.Fail
 		if c.c6HonorReady {
 			return true, action.NoFailure
 		}
+
+		if p["hold"] <= 0 {
+			if target, ok := c.plainUnsealTarget(); ok {
+				return c.unsealReady[target-1], action.NoFailure
+			}
+		}
 	}
 	return c.Character.ActionReady(a, p)
 }

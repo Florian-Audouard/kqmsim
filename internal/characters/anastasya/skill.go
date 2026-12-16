@@ -42,6 +42,12 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 		return c.c6Skill()
 	}
 
+	if p["hold"] <= 0 {
+		if target, ok := c.plainUnsealTarget(); ok {
+			return c.skillDoom(target)
+		}
+	}
+
 	if p["hold"] > 0 {
 		return c.skillHold(p)
 	}
@@ -166,6 +172,41 @@ func (c *char) particleCB(a info.AttackCB) {
 	}
 	c.AddStatus(skillParticleICDKey, 15*60, true)
 	c.Core.QueueParticle(c.Base.Key.String(), 5, attributes.Cryo, c.ParticleDelay)
+}
+
+// plainUnsealTarget resolves a plain E (no unseal param) pressed in Honor while
+// teammates are still sealed by "The Evernight Yields to Dawn". In game that
+// press casts Doom on a sealed teammate rather than the normal skill (which is
+// on cooldown), so rotations such as KQM's `hE (N3) Q N3D N3D N3E N3E N3E N3`
+// can be written with a plain `skill`.
+// Sources (beta talent text via wiki.bittopup.com/genshin/characters/10000149
+// and the official rotation card "hold E, Q, N x5, E x3") say Doom's stages are
+// performed in sequence by pressing Elemental Skill and only once a teammate's
+// Seal has ended; none says which sealed teammate a plain E releases. We use
+// the first sealed teammate in party order, and wait for unsealReady like an
+// explicit `skill[unseal=N]` does.
+// Returns the 1-indexed party slot to unseal, preferring a teammate that is
+// already ready to be unsealed.
+func (c *char) plainUnsealTarget() (int, bool) {
+	if c.getBlessing() != honor {
+		return 0, false
+	}
+	first := -1
+	for _, char := range c.Core.Player.Chars() {
+		if char.Index() == c.Index() || !char.Sealed {
+			continue
+		}
+		if c.unsealReady[char.Index()] {
+			return char.Index() + 1, true
+		}
+		if first < 0 {
+			first = char.Index()
+		}
+	}
+	if first < 0 {
+		return 0, false
+	}
+	return first + 1, true
 }
 
 type blessingState int
