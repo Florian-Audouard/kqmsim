@@ -4,7 +4,11 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/action"
 )
 
-const skillDashLength = 14
+const (
+	skillDashLength = 14
+	// measured in game: a click 14 f after the dash is dropped, 16 f lands, 15 f half the time
+	skillDashToAttack = 15
+)
 
 func (c *char) Dash(p map[string]int) (action.Info, error) {
 	if !c.StatusIsActive(skillHoldKey) {
@@ -26,6 +30,8 @@ func (c *char) Dash(p map[string]int) (action.Info, error) {
 			switch a {
 			case action.ActionJump:
 				return dashJumpLength
+			case action.ActionAttack:
+				return skillDashToAttack
 			default:
 				return skillDashLength
 			}
