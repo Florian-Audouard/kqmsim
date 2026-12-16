@@ -289,8 +289,6 @@ const (
 	WolfFang                                      // wolffang
 	WolfsGravestone                               // wolfsgravestone
 	XiphosMoonlight                               // xiphosmoonlight
-	SilverLight                                   // silverlight fork:custom
-	TorrentsOfSpring                              // torrentsofspring fork:custom
 	InvalidWeapon                                 // invalidweapon
 )
 
@@ -542,8 +540,6 @@ var _WeaponNames = [...]string{
 	"wolffang",
 	"wolfsgravestone",
 	"xiphosmoonlight",
-	"silverlight",      // fork:custom
-	"torrentsofspring", // fork:custom
 	"invalidweapon",
 }
 
@@ -795,7 +791,5 @@ var _WeaponValues = [...]Weapon{
 	WolfFang,
 	WolfsGravestone,
 	XiphosMoonlight,
-	SilverLight,      // fork:custom
-	TorrentsOfSpring, // fork:custom
 	InvalidWeapon,
 }
