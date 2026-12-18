@@ -16,6 +16,7 @@
       "disenchantmentindeepshadow": "影中沉凝的幻灭",
       "echoesofanoffering": "来歆余响",
       "emblemofseveredfate": "绝缘之旗印",
+      "empyreansojourn": "遥天奉翠华引",
       "epochaladvent": "肇史之遗",
       "finaleofthedeepgalleries": "深廊终曲",
       "flowerofparadiselost": "乐园遗落之花",
@@ -912,7 +913,9 @@
       "wineandsong": "暗巷的酒与诗",
       "wolffang": "狼牙",
       "wolfsgravestone": "狼的末路",
-      "xiphosmoonlight": "西福斯的月光"
+      "xiphosmoonlight": "西福斯的月光",
+      "silverlight": "银釭",
+      "torrentsofspring": "春潮"
     }
   },
   "English": {
@@ -932,6 +935,7 @@
       "disenchantmentindeepshadow": "Disenchantment in Deep Shadow",
       "echoesofanoffering": "Echoes of an Offering",
       "emblemofseveredfate": "Emblem of Severed Fate",
+      "empyreansojourn": "Empyrean Sojourn",
       "epochaladvent": "Epochal Advent",
       "finaleofthedeepgalleries": "Finale of the Deep Galleries",
       "flowerofparadiselost": "Flower of Paradise Lost",
@@ -1828,7 +1832,9 @@
       "wineandsong": "Wine and Song",
       "wolffang": "Wolf-Fang",
       "wolfsgravestone": "Wolf's Gravestone",
-      "xiphosmoonlight": "Xiphos' Moonlight"
+      "xiphosmoonlight": "Xiphos' Moonlight",
+      "silverlight": "Silver Light",
+      "torrentsofspring": "Torrents of Spring"
     }
   },
   "German": {
@@ -1848,6 +1854,7 @@
       "disenchantmentindeepshadow": "Bedrückende Desillusionierung im Schatten",
       "echoesofanoffering": "Echo des Opferfests",
       "emblemofseveredfate": "Wappen des getrennten Schicksals",
+      "empyreansojourn": "Ferner Himmelsglanz",
       "epochaladvent": "Vermächtnis des Ursprungs",
       "finaleofthedeepgalleries": "Finale der tiefen Korridore",
       "flowerofparadiselost": "Blumen des verlorenen Paradieses",
@@ -2744,7 +2751,8 @@
       "wineandsong": "Wein und Gesang in den Gassen",
       "wolffang": "Wolfszahn",
       "wolfsgravestone": "Wolfsgrab",
-      "xiphosmoonlight": "Mondlicht von Xiphos"
+      "xiphosmoonlight": "Mondlicht von Xiphos",
+      "silverlight": "Silberlampe"
     }
   },
   "Japanese": {
@@ -2764,6 +2772,7 @@
       "disenchantmentindeepshadow": "影に沈む幻",
       "echoesofanoffering": "来歆の余響",
       "emblemofseveredfate": "絶縁の旗印",
+      "empyreansojourn": "遥天奉翠華引",
       "epochaladvent": "創始の遺物",
       "finaleofthedeepgalleries": "深廊の終曲",
       "flowerofparadiselost": "楽園の絶花",
@@ -3660,7 +3669,9 @@
       "wineandsong": "ダークアレイの酒と詩",
       "wolffang": "狼牙",
       "wolfsgravestone": "狼の末路",
-      "xiphosmoonlight": "サイフォスの月明かり"
+      "xiphosmoonlight": "サイフォスの月明かり",
+      "silverlight": "銀灯",
+      "torrentsofspring": "春の水"
     }
   },
   "Korean": {
@@ -3680,6 +3691,7 @@
       "disenchantmentindeepshadow": "그림자 속 산산조각 난 꿈",
       "echoesofanoffering": "제사의 여운",
       "emblemofseveredfate": "절연의 기치",
+      "empyreansojourn": "옥빛 하늘 노래",
       "epochaladvent": "창세의 유물",
       "finaleofthedeepgalleries": "깊은 회랑의 피날레",
       "flowerofparadiselost": "잃어버린 낙원의 꽃",
@@ -4576,7 +4588,9 @@
       "wineandsong": "뒷골목의 술과 시",
       "wolffang": "늑대 송곳니",
       "wolfsgravestone": "늑대의 말로",
-      "xiphosmoonlight": "크시포스의 달빛"
+      "xiphosmoonlight": "크시포스의 달빛",
+      "silverlight": "은강검",
+      "torrentsofspring": "봄의 파도"
     }
   },
   "Russian": {
@@ -4596,7 +4610,8 @@
       "disenchantmentindeepshadow": "Застывшее в тени разочарование",
       "echoesofanoffering": "Отголоски подношения",
       "emblemofseveredfate": "Эмблема рассечённой судьбы",
-      "epochaladvent": "",
+      "empyreansojourn": "Эмпирейское бытие",
+      "epochaladvent": "Эпохальное пришествие",
       "finaleofthedeepgalleries": "Финал галерей глубин",
       "flowerofparadiselost": "Цветок потерянного рая",
       "fragmentofharmonicwhimsy": "Фрагмент гармонической фантазии",
@@ -4652,7 +4667,7 @@
       "aloy": "Элой",
       "alyosha": "Алёша",
       "amber": "Эмбер",
-      "anastasya": "",
+      "anastasya": "Анастасия",
       "aratakiitto": "Итто",
       "arlecchino": "Арлекино",
       "baizhu": "Бай Чжу",
@@ -4671,7 +4686,7 @@
       "columbina": "Коломбина",
       "cyno": "Сайно",
       "dahlia": "Далия",
-      "danica": "",
+      "danica": "Даника",
       "dehya": "Дэхья",
       "diluc": "Дилюк",
       "diona": "Диона",
@@ -4845,8 +4860,8 @@
       "blackserpentknightwindcutter": "Рыцарь Чёрного Змея: Разрезающий ветер",
       "blazingaxemitachurl": "Митачурл с огненным топором",
       "blazingbrilliancefrostnightscion": "Пылающее сияние: Потомок морозной ночи",
-      "blightmawglutton": "",
-      "blightmawravager": "",
+      "blightmawglutton": "Поглотитель эрозии",
+      "blightmawravager": "Пожиратель эрозии",
       "blubberbeast": "Пухлень",
       "bolteaterbathysmalvishap": "Вишап глубин: Громоглот",
       "bubblerseahorse": "Сильный конёк-пузырёк",
@@ -4859,8 +4874,8 @@
       "chimericburrowbeast": "Химера-землерой",
       "chimericcrocohoof": "Копытная химера-крокодил",
       "chimerichornedbear": "Рогатая химера-медведь",
-      "chimericshellspinner": "",
-      "chimericskorp": "Химера-змеехвост",
+      "chimericshellspinner": "Химерный морской зверь",
+      "chimericskorp": "Химера-скорпион",
       "chimericwingedelephant": "Крылатая химера-слон",
       "chimericwingedlion": "Крылатая химера-лев",
       "closecombatscoutlandcruiser": "Сухопутный крейсер: Разведчик ближнего боя",
@@ -4890,7 +4905,7 @@
       "defensivepoint56pushcontestdefense": "Точка защиты (состязание 5.6) (защита)",
       "dendrohypostasis": "Дендро гипостазис",
       "dendrosamachurl": "Дендро шамачурл",
-      "dendroslime": "",
+      "dendroslime": "Дендро слайм",
       "dendrospecter": "Дендро призрак",
       "domainkeeper": "Хранитель измерения",
       "electroabyssmage": "Электро маг Бездны",
@@ -4917,7 +4932,7 @@
       "eremitesunfrost": "Пустынник: Пылающий лёд",
       "eremitesworddancer": "Мечник Пустынников",
       "erodingavataroflava": "Разлагающееся воплощение лавы",
-      "everburgeoningillusion": "",
+      "everburgeoningillusion": "«Вечно разрастающийся фантом»",
       "everburningillusion": "Иллюзия вечного пламени",
       "everfreezingillusion": "Иллюзия вечной зимы",
       "everlingeringillusion": "Вечно блуждающий мираж",
@@ -5052,7 +5067,7 @@
       "maguukenkigallopingfrost": "Магу кэнки: Бегущий иней",
       "maguukenkilonegale": "Магу кэнки: Одинокий ветер",
       "maguukenkimaskofterror": "Магу кэнки: Маска ужаса",
-      "matrixofeternallytranscendentalgorithms": "",
+      "matrixofeternallytranscendentalgorithms": "Матрица единых трансцендентных алгоритмов",
       "millelithsergeant": "Сержант Миллелитов",
       "millelithsoldier": "Солдат Миллелитов",
       "millennialpearlseahorse": "Морской конёк тысячелетней жемчужины",
@@ -5093,7 +5108,7 @@
       "pyroregisvine": "Пиро орхидея",
       "pyroslime": "Пиро слайм",
       "pyrospecter": "Пиро призрак",
-      "pyrowhopperflower": "",
+      "pyrowhopperflower": "Пиро попрыгунья",
       "qucusaurus": "Кукузавр",
       "qucusauruschick": "Детёныш кукузавра",
       "qucusauruswarriorblazingsky": "Кукузавр-воин: Пылающее небо",
@@ -5238,7 +5253,7 @@
       "wingedwarriorskymaster": "Крылатый воин: Владыка небес",
       "wingedwarriorskysoarer": "Крылатый воин: Взмывающий ввысь",
       "woodenshieldhilichurlguard": "Хиличурл с деревянным щитом",
-      "woodenshieldwallmitachurl": "",
+      "woodenshieldwallmitachurl": "Митачурл с деревянным щитом",
       "xuanwenbeast": "Зверь Сюаньвэнь",
       "yorikisamurai": "Самурай-ёрики",
       "yumkasaurus": "Юмказавр",
@@ -5426,7 +5441,7 @@
       "serenityscall": "Зов безмятежности",
       "serpentspine": "Меч драконьей кости",
       "sharpshootersoath": "Клятва стрелка",
-      "silverdawn": "",
+      "silverdawn": "Серебряный рассвет",
       "silvershowerheartstrings": "Сердечные струны дождя",
       "silversword": "Серебряный меч",
       "skyridergreatsword": "Большой меч небесного всадника",
@@ -5492,7 +5507,8 @@
       "wineandsong": "Вино и песни",
       "wolffang": "Волчий клык",
       "wolfsgravestone": "Волчья погибель",
-      "xiphosmoonlight": "Лунное сияние ксифоса"
+      "xiphosmoonlight": "Лунное сияние ксифоса",
+      "silverlight": "Серебряный свет"
     }
   },
   "Spanish": {
@@ -5512,6 +5528,7 @@
       "disenchantmentindeepshadow": "Desilusión Congelada en las Sombras",
       "echoesofanoffering": "Eco del Sacrificio",
       "emblemofseveredfate": "Emblema del Destino",
+      "empyreansojourn": "Travesía Empírea",
       "epochaladvent": "Advenimiento de una Época",
       "finaleofthedeepgalleries": "Réquiem del Corredor",
       "flowerofparadiselost": "Flor Olvidada del Paraíso",
@@ -6408,7 +6425,8 @@
       "wineandsong": "Vino y Poesía",
       "wolffang": "Colmillo Lupino",
       "wolfsgravestone": "Lápida del Lobo",
-      "xiphosmoonlight": "Luz Lunar de Xifos"
+      "xiphosmoonlight": "Luz Lunar de Xifos",
+      "silverlight": "Luz Plateada"
     }
   }
 }
