@@ -58,3 +58,21 @@ func (c *char) c4CB(a info.AttackCB) {
 	}
 	c.AddStatus(c4BuffKey, 3600, true) // 60 s
 }
+
+func (c *char) c6cdmg() {
+	if c.Base.Cons >= 6 && c.hasAccord {
+		m := make([]float64, attributes.EndStatType)
+		m[attributes.CD] = 0.8
+		for _, char := range c.Core.Player.Chars() {
+			char.AddAttackMod(character.AttackMod{
+				Base: modifier.NewBase("shenhe-c6-quill", -1),
+				Amount: func(atk *info.AttackEvent, _ info.Target) []float64 {
+					if atk != c.c6QuillAtk {
+						return nil
+					}
+					return m
+				},
+			})
+		}
+	}
+}
