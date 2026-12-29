@@ -71,7 +71,7 @@ func (c *char) skillPress() action.Info {
 
 	c.Core.Tasks.Add(func() {
 		snap := c.Snapshot(&ai)
-		if c.c4count > 10 {
+		if c.c4count >= 10 {
 			snap.Stats[attributes.CR] += 1
 			c.Core.Log.NewEvent("shenhe-c4 adding cr", glog.LogCharacterEvent, c.Index()).
 				Write("cr", 1)
@@ -187,6 +187,7 @@ func (c *char) holdParticleCB(a info.AttackCB) {
 }
 
 func (c *char) quillDamageMod() {
+	c.c6cdmg()
 	c.Core.Events.Subscribe(event.OnEnemyHit, func(args ...any) {
 		atk := args[1].(*info.AttackEvent)
 		consumeStack := true
@@ -231,6 +232,11 @@ func (c *char) quillDamageMod() {
 			}
 
 			atk.Info.FlatDmg += amt
+
+			if c.Base.Cons >= 6 {
+				c.c6QuillAtk = atk
+			}
+
 			if c.Base.Cons >= 4 {
 				atk.Callbacks = append(atk.Callbacks, c.c4CB)
 			}
